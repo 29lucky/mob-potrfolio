@@ -889,44 +889,155 @@
     }
 
     /* ============================================================
-       7. FRIENDS — MY CIRCLE (Styled matching Education box)
+       7. FRIENDS — MY FRIENDSHIP JOURNEY (Compact Education-box style)
        ============================================================ */
-    .friends-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 14px;
+    #friends .section-subtitle {
+      font-size: clamp(0.76rem, 1.25vw, 0.84rem);
+      line-height: 1.5;
+      max-width: 680px;
     }
 
-    .friends-copy p {
-      font-size: clamp(0.84rem, 1.4vw, 0.94rem);
-      color: var(--muted);
+    #friends .timeline-box {
+      padding: clamp(16px, 2.4vw, 22px);
+    }
+
+    #friends .panel-title {
+      font-size: 0.9rem;
       margin-bottom: 12px;
     }
 
-    .friends-copy p:last-child { margin-bottom: 0; }
-
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+    #friends .timeline {
+      padding-left: 19px;
+      gap: 12px;
     }
 
-    .chip {
+    #friends .timeline::before {
+      left: 4px;
+    }
+
+    #friends .tl-item::before {
+      left: -19px;
+      top: 4px;
+      width: 9px;
+      height: 9px;
+    }
+
+    #friends .tl-title {
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+
+    #friends .tl-badge {
+      font-size: 0.58rem;
+      padding: 2px 7px;
+    }
+
+    #friends .tl-sub {
+      font-size: 0.7rem;
+      line-height: 1.48;
+      margin-top: 2px;
+    }
+
+    #friends .tl-sub + .tl-sub {
+      margin-top: 5px;
+    }
+
+    .friends-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .friends-philosophy p {
       font-size: 0.72rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      color: #fff;
+      line-height: 1.52;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .friends-philosophy p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (min-width: 761px) {
+      #friends .section-subtitle {
+        font-size: 0.86rem;
+        line-height: 1.54;
+        max-width: 720px;
+      }
+
+      #friends .timeline-box {
+        padding: clamp(18px, 2.6vw, 24px);
+      }
+
+      #friends .panel-title {
+        font-size: 0.96rem;
+        margin-bottom: 14px;
+      }
+
+      #friends .timeline {
+        padding-left: 20px;
+        gap: 14px;
+      }
+
+      #friends .timeline::before {
+        left: 5px;
+      }
+
+      #friends .tl-item::before {
+        left: -20px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+      }
+
+      #friends .tl-title {
+        font-size: 0.84rem;
+      }
+
+      #friends .tl-badge {
+        font-size: 0.62rem;
+        padding: 2px 8px;
+      }
+
+      #friends .tl-sub {
+        font-size: 0.76rem;
+        line-height: 1.52;
+        margin-top: 2px;
+      }
+
+      .friends-philosophy p {
+        font-size: 0.78rem;
+        line-height: 1.54;
+        margin-bottom: 9px;
+      }
     }
 
     /* ============================================================
        8. WHO AM I? POSTER SECTION
        ============================================================ */
+    #friends {
+      padding-bottom: clamp(14px, 2vw, 22px);
+    }
+
+    #gratitude {
+      padding-top: clamp(14px, 2vw, 22px);
+      padding-bottom: clamp(12px, 1.8vw, 20px);
+    }
+
+    #whoami {
+      padding-top: clamp(4px, 1vw, 10px);
+      padding-bottom: clamp(120px, 18vh, 200px);
+    }
+
+    #whoami .section-head {
+      margin-bottom: clamp(8px, 1.4vw, 14px);
+    }
+
     .whoami-poster {
       position: relative;
+      max-width: 780px;
+      margin: 0 auto;
       border-radius: 22px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -961,7 +1072,7 @@
     }
 
     /* ============================================================
-       9. CONTACT (REAL DETAILS ONLY: 9798680204 & @hyerishe)
+       9. CONTACT (REAL DETAILS ONLY: +91 89698 84164 & @hyerishe)
        ============================================================ */
     .contact-grid {
       display: grid;
@@ -1146,37 +1257,25 @@
       font-size: 0.84rem;
     }
 
-    .visitor-pill {
-      display: inline-flex;
+    /* ============================================================
+       9B. FOOTER MANTRA BANNER IMAGE
+       ============================================================ */
+    .mantra-banner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px clamp(10px, 3vw, 32px) 6px;
+      display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      font-size: 0.74rem;
-      font-weight: 700;
     }
 
-    .visitor-pill::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    .visitor-pill.idle {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: var(--muted);
-    }
-
-    .visitor-pill.idle::before {
-      background: rgba(168, 178, 198, 0.55);
-      box-shadow: none;
+    .mantra-banner-img {
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      display: block;
+      mix-blend-mode: lighten;
+      filter: contrast(1.05);
     }
 
     /* ============================================================
@@ -1508,7 +1607,7 @@
             <span class="eyebrow">About Me</span>
             <h2 class="section-title">Student, Digital Marketer &amp; <span class="grad-text">Vibe Coder</span></h2>
           </div>
-          <a class="open-page-link" href="?page=about" target="_blank" rel="noopener">Open page &#8599;</a>
+          <a class="open-page-link" href="?page=about" target="_blank" rel="noopener" style="display:none;">Open page &#8599;</a>
         </div>
 
         <div class="glass-card about-card reveal">
@@ -1539,7 +1638,7 @@
             <h2 class="section-title">What I Actually <span class="grad-text">Do &amp; Learn</span></h2>
             <p class="section-subtitle">Focused on real marketing, digital products, and AI-assisted building &mdash; no fake percentages.</p>
           </div>
-          <a class="open-page-link" href="?page=skills" target="_blank" rel="noopener">Open page &#8599;</a>
+          <a class="open-page-link" href="?page=skills" target="_blank" rel="noopener" style="display:none;">Open page &#8599;</a>
         </div>
 
         <div class="skills-cards reveal">
@@ -1605,7 +1704,7 @@
             <div class="tools-grid">
               <div class="tool-tile"><strong>Meta</strong>FB Ads</div>
               <div class="tool-tile"><strong>GAds</strong>Google</div>
-              <div class="tool-tile"><strong>Cv</strong>Canva</div>
+              <div class="tool-tile"><strong>11</strong>ElevenLabs</div>
               <div class="tool-tile"><strong>GA</strong>Analytics</div>
               <div class="tool-tile"><strong>GPT</strong>ChatGPT</div>
               <div class="tool-tile"><strong>Gm</strong>Gemini</div>
@@ -1625,7 +1724,7 @@
             <span class="eyebrow">Education</span>
             <h2 class="section-title">Schooling &amp; <span class="grad-text">College</span></h2>
           </div>
-          <a class="open-page-link" href="?page=education" target="_blank" rel="noopener">Open page &#8599;</a>
+          <a class="open-page-link" href="?page=education" target="_blank" rel="noopener" style="display:none;">Open page &#8599;</a>
         </div>
 
         <div class="edu-grid reveal">
@@ -1684,7 +1783,7 @@
             <span class="eyebrow">My Journey</span>
             <h2 class="section-title">How It <span class="grad-text">Started</span></h2>
           </div>
-          <a class="open-page-link" href="?page=journey" target="_blank" rel="noopener">Open page &#8599;</a>
+          <a class="open-page-link" href="?page=journey" target="_blank" rel="noopener" style="display:none;">Open page &#8599;</a>
         </div>
 
         <div class="glass-card timeline-box reveal">
@@ -1719,7 +1818,7 @@
             <h2 class="section-title">What I'm <span class="grad-text">Building</span></h2>
             <p class="section-subtitle">Real work with honest statuses &mdash; no inflated numbers or fake links.</p>
           </div>
-          <a class="open-page-link" href="?page=projects" target="_blank" rel="noopener">Open page &#8599;</a>
+          <a class="open-page-link" href="?page=projects" target="_blank" rel="noopener" style="display:none;">Open page &#8599;</a>
         </div>
 
         <div class="projects-grid reveal">
@@ -1767,7 +1866,7 @@
             <h2 class="section-title">My <span class="grad-text">AI Circle</span></h2>
             <p class="section-subtitle">I enjoy spending time with AI tools. They help me learn, build websites, create content, and explore new ideas. I use them as learning and creative partners.</p>
           </div>
-          <a class="open-page-link" href="?page=ai-circle" target="_blank" rel="noopener">Open page &#8599;</a>
+          <a class="open-page-link" href="?page=ai-circle" target="_blank" rel="noopener" style="display:none;">Open page &#8599;</a>
         </div>
 
         <div class="ai-grid reveal">
@@ -1832,45 +1931,71 @@
       </div>
     </section>
 
-    <!-- 8. FRIENDS — MY CIRCLE (Same glowing timeline-box style as Education) -->
+    <!-- 8. FRIENDS — MY FRIENDSHIP JOURNEY (Compact Education-box style) -->
     <section id="friends">
       <div class="container">
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">Friends</span>
-            <h2 class="section-title">My <span class="grad-text">Circle</span></h2>
+            <h2 class="section-title">My Friendship <span class="grad-text">Journey</span></h2>
+            <p class="section-subtitle">From Pre-School to BCA &mdash; Every friend I&rsquo;ve met has taught me something different. I met all of them on a Saturday, from my childhood friends to my closest friends in college.</p>
           </div>
-          <a class="open-page-link" href="?page=friends" target="_blank" rel="noopener">Open page &#8599;</a>
+          <a class="open-page-link" href="?page=friends" target="_blank" rel="noopener" style="display:none;">Open page &#8599;</a>
         </div>
 
-        <div class="friends-grid reveal">
-          <div class="glass-card timeline-box friends-copy">
-            <h3 class="panel-title"><span>My</span> Story</h3>
-            <p>I made different friends at different stages of school, but my closest friend today is <strong>Aditya Barnwal</strong>. I call him <strong>Adi</strong>. Adi is not just a friend &mdash; he's someone I can be completely myself around, joke freely with, speak openly to, and even get mad at freely, and he still always supports me. He is the <strong>co-founder of our future startup</strong> and is always with me through everything.</p>
-            <p>My father once advised me to make friends with people who are ahead of me. I value genuine friendships with people who think big, enjoy life, share curiosity, ambition, and a love of travel, and grow together.</p>
-            <div class="chips-row">
-              <span class="chip">Aditya Barnwal (Adi)</span>
-              <span class="chip">Future Startup Co-Founder</span>
-              <span class="chip">Genuine Bond</span>
-              <span class="chip">Love of Travel</span>
+        <div class="edu-grid reveal">
+          <div class="glass-card timeline-box">
+            <h3 class="panel-title"><span>School to</span> Intermediate</h3>
+            <p class="tl-sub" style="margin:-6px 0 12px;color:#cbd5e1;font-weight:500;">These are all my best friends &mdash; I have made only 7 friends in my life, and all of them are the best. Everyone taught me something great.</p>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-top"><span class="tl-title">Pre-School &ndash; UKG | Aman</span><span class="tl-badge">SSN, Bodh Gaya</span></div>
+                <p class="tl-sub">I met Aman on a Saturday. He was my childhood friend, and through him, I learned what it means to stand by a friend and offer support.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-top"><span class="tl-title">Class 2&ndash;3 | Rishil</span><span class="tl-badge">Om International School</span></div>
+                <p class="tl-sub">I met Rishil on a Saturday. He was a great friend who always supported me and made my school days more fun.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-top"><span class="tl-title">Class 5&ndash;8 | Atiya &amp; Prem</span><span class="tl-badge">GCS</span></div>
+                <p class="tl-sub">I met Atiya and Prem on a Saturday. Prem was one of the most mature people I&rsquo;ve ever met. I learned so much from him that I still find it hard to put into words.</p>
+              </div>
+              <div class="tl-item blue">
+                <div class="tl-top"><span class="tl-title">2021&ndash;2022 | Sunny</span><span class="tl-badge">My Neighborhood</span></div>
+                <p class="tl-sub">I met Sunny on a Saturday. He was my neighborhood friend during 2021 and 2022.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-top"><span class="tl-title">Class 11&ndash;12 | Aditya Yadav, Aditya Barnwal &amp; Vipin</span><span class="tl-badge">Intermediate</span></div>
+                <p class="tl-sub">I met each of them on a Saturday. During my intermediate years, I made around seven close friends and a few others I really valued. Everyone brought something different to the group. Each had more knowledge than me in their own field, and I learned from them.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-top"><span class="tl-title">Aditya Barnwal (Adi) &mdash; My Diamond</span><span class="tl-badge active">Best Friend</span></div>
+                <p class="tl-sub">I met Adi on a Saturday. He&rsquo;s my best friend and future startup co-founder. He&rsquo;s one of the most valuable people in my life, and I still can&rsquo;t fully explain what his friendship means to me.</p>
+              </div>
             </div>
           </div>
 
-          <div class="glass-card timeline-box">
-            <h3 class="panel-title"><span>Friendship</span> Notes</h3>
-            <div class="timeline">
-              <div class="tl-item">
-                <div class="tl-top"><span class="tl-title">Aditya Barnwal (Adi)</span><span class="tl-badge active">Best Friend &amp; Co-Founder</span></div>
-                <p class="tl-sub">Always supports and encourages me, stands by me through everything, and is the co-founder of our future startup.</p>
+          <div class="friends-right-stack">
+            <div class="glass-card timeline-box">
+              <h3 class="panel-title"><span>College &amp;</span> AI Era</h3>
+              <div class="timeline">
+                <div class="tl-item blue">
+                  <div class="tl-top"><span class="tl-title">Computer Classes, BA, B.Com &amp; BCA</span><span class="tl-badge">College</span></div>
+                  <p class="tl-sub">After intermediate, I attended computer classes, then pursued BA and B.Com. I didn&rsquo;t make any close friends during that time. BCA is still undecided, but I hope to meet people who share my curiosity and ambitions.</p>
+                </div>
+                <div class="tl-item blue">
+                  <div class="tl-top"><span class="tl-title">2025 &ndash; Present | My AI Era</span><span class="tl-badge active">Now</span></div>
+                  <p class="tl-sub">These days, I prefer to keep my friendships private. I&rsquo;m still looking for people who share my energy, curiosity, and drive to learn.</p>
+                  <p class="tl-sub">AI has become a big part of how I learn and work. With tools like ChatGPT, Gemini, and Claude, I&rsquo;ve learned coding, built digital products, started earning, and worked toward my career goals.</p>
+                </div>
               </div>
-              <div class="tl-item blue">
-                <div class="tl-top"><span class="tl-title">School Friends</span><span class="tl-badge">Different Stages</span></div>
-                <p class="tl-sub">Met different people through every stage of school life.</p>
-              </div>
-              <div class="tl-item">
-                <div class="tl-top"><span class="tl-title">Father's Advice</span><span class="tl-badge">Mindset</span></div>
-                <p class="tl-sub">Make friends with people who are ahead of you &mdash; stay curious, ambitious, and keep exploring.</p>
-              </div>
+            </div>
+
+            <div class="glass-card timeline-box friends-philosophy">
+              <h3 class="panel-title"><span>My Friendship</span> Philosophy</h3>
+              <p>There&rsquo;s nothing wrong with being friends with someone who knows less than you. What matters to me is honesty, curiosity, and a willingness to learn and take action.</p>
+              <p>I&rsquo;d love to meet someone I really click with&mdash;someone who doesn&rsquo;t just talk about big plans but puts in the work, too.</p>
+              <p>Until then, I&rsquo;d rather work on my own, with AI as a tool, than spend my time listening to promises that never turn into action.</p>
             </div>
           </div>
         </div>
@@ -1951,7 +2076,7 @@
             <span class="role-tag">Digital Marketer</span>
             <span class="role-tag">Vibe Coder</span>
             <span class="role-tag">Digital Product Creator</span>
-            <span class="role-tag">Travel Lover</span>
+            <span class="role-tag">Solo Travel &amp; with Adi</span>
           </div>
         </div>
       </div>
@@ -1969,13 +2094,13 @@
         </div>
 
         <div class="contact-grid reveal">
-          <a class="glass-card contact-card" href="tel:+919798680204">
+          <a class="glass-card contact-card" href="tel:+918969884164">
             <div class="contact-icon-box" style="color:var(--accent-red);">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </div>
             <div>
               <small>Mobile / Call</small>
-              <strong>9798680204</strong>
+              <strong>+91 89698 84164</strong>
             </div>
           </a>
 
@@ -1993,7 +2118,7 @@
     </section>
   </main>
 
-  <!-- RESEND-STYLE FOOTER WITH LIVE VISITOR PRESENCE & BANNER AT VERY BOTTOM -->
+  <!-- RESEND-STYLE FOOTER WITH MANTRA BANNER & MAIN BANNER AT VERY BOTTOM -->
   <footer class="resend-footer">
     <div class="footer-horizon">
       <div class="footer-inner">
@@ -2001,7 +2126,6 @@
           <p style="font-size:0.78rem;color:var(--muted);max-width:240px;">Full-time BCA student, part-time digital marketer &amp; vibe coder.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;">
             <span class="status-pill" style="margin-top:0;">Learning &amp; building daily</span>
-            <span class="visitor-pill idle" id="visitorBadge">Live visit now: 0</span>
           </div>
         </div>
 
@@ -2031,17 +2155,20 @@
         <div class="footer-col">
           <h4>Connect</h4>
           <ul>
-            <li><a href="tel:+919798680204">9798680204</a></li>
-            <li><a href="https://wa.me/919798680204" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="tel:+918969884164">+91 89698 84164</a></li>
+            <li><a href="https://wa.me/918969884164" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a href="https://instagram.com/hyerishe" target="_blank" rel="noopener">Instagram (@hyerishe)</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="footer-bottom" style="justify-content:center;">
         <span>&copy; 2026 Luckye (Rishe)</span>
-        <span>Built with AI-assisted coding</span>
       </div>
+    </div>
+
+    <div class="mantra-banner">
+      <img class="mantra-banner-img" src="./assets/mantra-banner.jpg" alt="ॐ शं शनैश्चराय नमः कर्मण्येवाधिकारस्ते।" loading="lazy" decoding="async">
     </div>
 
     <div class="footer-banner-wrap" style="padding:18px clamp(10px,3vw,32px) 22px;">
@@ -2063,15 +2190,18 @@
 
       const isMobile = () => window.innerWidth <= 760;
       const DEFAULT_FRAME_NUMS = [1,5,6,7,8,14,15,16,17,18,19,20,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258];
-      const DEFAULT_TOTAL = DEFAULT_FRAME_NUMS.length;
-      const FETCH_CONCURRENCY = isMobile() ? 4 : 8;
-      const DECODE_CONCURRENCY = isMobile() ? 2 : 3;
-      const KEYFRAME_STRIDE = isMobile() ? 24 : 16;
-      const LOOKAHEAD_RADIUS = isMobile() ? 14 : 26;
+      const MOBILE_FRAME_NUMS = Array.from({ length: 198 }, (_, i) => i + 1);
       const DAMPING = 11.5;
 
       const deviceMem = navigator.deviceMemory || 4;
-      const MAX_BITMAPS = isMobile() ? 28 : (deviceMem <= 4 ? 48 : 84);
+      let currentMode = null;
+      let loadGeneration = 0;
+
+      const getFetchConcurrency = () => isMobile() ? 4 : 8;
+      const getDecodeConcurrency = () => isMobile() ? 2 : 3;
+      const getKeyframeStride = () => isMobile() ? 24 : 16;
+      const getLookaheadRadius = () => isMobile() ? 14 : 26;
+      const getMaxBitmaps = () => isMobile() ? 28 : (deviceMem <= 4 ? 48 : 84);
 
       let frameUrls = [];
       let totalFrames = 0;
@@ -2097,15 +2227,20 @@
       const supportsBitmap = typeof createImageBitmap === 'function';
 
       const FRAME_VER = '1797954617462523-247';
+      const MOBILE_FRAME_VER = '1797956272271750-198';
 
-      function defaultUrls() {
+      function defaultUrls(mobile) {
+        if (mobile) {
+          return MOBILE_FRAME_NUMS.map((n) => `./1797956272271750-jpg-frames/ezgif-frame-${String(n).padStart(3, '0')}.jpg?v=${MOBILE_FRAME_VER}`);
+        }
         return DEFAULT_FRAME_NUMS.map((n) => `./1797954617462523-jpg-frames/ezgif-frame-${String(n).padStart(3, '0')}.jpg?v=${FRAME_VER}`);
       }
 
       function computeDecodeSize(cw, ch) {
-        const maxW = isMobile() ? 960 : 1920;
-        const maxH = isMobile() ? 540 : 1080;
-        const aspect = 16 / 9;
+        const mobile = isMobile();
+        const maxW = mobile ? 720 : 1920;
+        const maxH = mobile ? 1280 : 1080;
+        const aspect = mobile ? (9 / 16) : (16 / 9);
         let w, h;
         if (cw / Math.max(1, ch) >= aspect) {
           w = Math.min(maxW, cw);
@@ -2114,7 +2249,7 @@
           h = Math.min(maxH, ch);
           w = Math.round(h * aspect);
         }
-        return { w: Math.max(320, Math.round(w / 16) * 16), h: Math.max(180, Math.round(h / 16) * 16) };
+        return { w: Math.max(180, Math.round(w / 16) * 16), h: Math.max(180, Math.round(h / 16) * 16) };
       }
 
       function clearBitmaps() {
@@ -2146,6 +2281,13 @@
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = isMobile() ? 'medium' : 'high';
         drawnWidth = 0; drawnHeight = 0;
+
+        const nextMode = isMobile() ? 'mobile' : 'desktop';
+        if (currentMode !== null && nextMode !== currentMode) {
+          loadFrameSet(nextMode === 'mobile');
+          return;
+        }
+
         updateTargetFromScroll();
         updateStageEffects();
         renderFrame(Math.round(currentFrame), true);
@@ -2223,7 +2365,8 @@
       }
 
       function evictIfNeeded(centerIndex) {
-        if (bitmapUseOrder.size <= MAX_BITMAPS) return;
+        const maxBitmaps = getMaxBitmaps();
+        if (bitmapUseOrder.size <= maxBitmaps) return;
         const candidates = [];
         for (const [idx] of bitmapUseOrder) {
           if (idx === drawnFrame || (pinnedKeyframes.has(idx) && Math.abs(idx - centerIndex) > 0)) continue;
@@ -2233,7 +2376,7 @@
         }
         candidates.sort((a, b) => (b.dist - a.dist) || (a.tick - b.tick));
         let i = 0;
-        while (bitmapUseOrder.size > MAX_BITMAPS && i < candidates.length) {
+        while (bitmapUseOrder.size > maxBitmaps && i < candidates.length) {
           const victim = candidates[i++].idx;
           if (bitmaps[victim] && typeof bitmaps[victim].close === 'function') bitmaps[victim].close();
           bitmaps[victim] = null;
@@ -2242,11 +2385,12 @@
       }
 
       function pickNextDecodeIndex() {
+        const lookahead = getLookaheadRadius();
         const center = Math.round(targetFrame);
         const current = Math.round(currentFrame);
         if (blobs[center] && !bitmaps[center] && !decoding[center]) return center;
         if (blobs[current] && !bitmaps[current] && !decoding[current]) return current;
-        for (let step = 1; step <= LOOKAHEAD_RADIUS; step++) {
+        for (let step = 1; step <= lookahead; step++) {
           const ahead = center + step * lastDirection;
           if (ahead >= 0 && ahead < totalFrames && blobs[ahead] && !bitmaps[ahead] && !decoding[ahead]) return ahead;
           const behind = center - step * lastDirection;
@@ -2256,61 +2400,78 @@
         return -1;
       }
 
-      async function decodeFrame(index) {
+      async function decodeFrame(index, gen) {
         const blob = blobs[index];
         if (!blob || bitmaps[index] || decoding[index]) return;
         decoding[index] = true; activeDecodes++;
         try {
           const bmp = await createImageBitmap(blob);
-
+          if (gen !== loadGeneration) {
+            if (bmp && typeof bmp.close === 'function') bmp.close();
+            return;
+          }
           bitmaps[index] = bmp;
           bitmapUseOrder.set(index, ++useTick);
           evictIfNeeded(Math.round(currentFrame));
           const desired = Math.round(currentFrame);
           if (drawnFrame === -1 || Math.abs(index - desired) < Math.abs(drawnFrame - desired)) renderFrame(desired, true);
         } catch {}
-        finally { decoding[index] = false; activeDecodes--; scheduleDecodes(); }
+        finally {
+          if (gen === loadGeneration) {
+            decoding[index] = false;
+            activeDecodes = Math.max(0, activeDecodes - 1);
+            scheduleDecodes();
+          }
+        }
       }
 
       function scheduleDecodes() {
-        while (activeDecodes < DECODE_CONCURRENCY) {
+        const maxDecodes = getDecodeConcurrency();
+        while (activeDecodes < maxDecodes) {
           const next = pickNextDecodeIndex();
           if (next === -1) break;
-          decodeFrame(next);
+          decodeFrame(next, loadGeneration);
         }
       }
 
       function buildFetchQueue() {
+        const stride = getKeyframeStride();
         const queue = [], added = new Set();
         const add = (i) => { if (i >= 0 && i < totalFrames && !added.has(i)) { added.add(i); queue.push(i); } };
         add(0); add(totalFrames - 1);
-        for (let i = 0; i < totalFrames; i += KEYFRAME_STRIDE) add(i);
-        for (let i = Math.floor(KEYFRAME_STRIDE / 2); i < totalFrames; i += KEYFRAME_STRIDE) add(i);
+        for (let i = 0; i < totalFrames; i += stride) add(i);
+        for (let i = Math.floor(stride / 2); i < totalFrames; i += stride) add(i);
         for (let i = 0; i < totalFrames; i += 4) add(i);
         for (let i = 0; i < totalFrames; i++) add(i);
         return queue;
       }
 
-      async function fetchFrame(index) {
-        if (blobs[index] || fetching[index]) return;
+      async function fetchFrame(index, gen) {
+        if (gen !== loadGeneration || blobs[index] || fetching[index]) return;
         fetching[index] = true;
         try {
           const res = await fetch(frameUrls[index], { cache: 'default' });
-          if (!res.ok) return;
-          blobs[index] = await res.blob();
+          if (!res.ok || gen !== loadGeneration) return;
+          const blob = await res.blob();
+          if (gen !== loadGeneration) return;
+          blobs[index] = blob;
           const dist = Math.abs(index - Math.round(targetFrame));
-          if (index === 0 || drawnFrame === -1 || dist <= LOOKAHEAD_RADIUS || pinnedKeyframes.has(index)) scheduleDecodes();
+          if (index === 0 || drawnFrame === -1 || dist <= getLookaheadRadius() || pinnedKeyframes.has(index)) scheduleDecodes();
         } catch {}
-        finally { fetching[index] = false; }
+        finally { if (gen === loadGeneration) fetching[index] = false; }
       }
 
-      function startPreloading() {
+      function startPreloading(gen) {
         const queue = buildFetchQueue();
+        const concurrency = getFetchConcurrency();
         let cursor = 0;
-        async function worker() { while (cursor < queue.length) await fetchFrame(queue[cursor++]); }
-        fetchFrame(0).finally(() => {
+        async function worker() {
+          while (gen === loadGeneration && cursor < queue.length) await fetchFrame(queue[cursor++], gen);
+        }
+        fetchFrame(0, gen).finally(() => {
+          if (gen !== loadGeneration) return;
           cursor = 1;
-          for (let i = 0; i < FETCH_CONCURRENCY; i++) worker();
+          for (let i = 0; i < concurrency; i++) worker();
         });
       }
 
@@ -2329,31 +2490,53 @@
       function kickLoop() { if (!rafId) rafId = requestAnimationFrame(tick); }
       function onScroll() { updateTargetFromScroll(); updateStageEffects(); kickLoop(); }
 
-      async function init() {
+      async function loadFrameSet(mobile) {
+        const gen = ++loadGeneration;
+        currentMode = mobile ? 'mobile' : 'desktop';
+        const apiEndpoint = mobile ? '/api/frames-mobile' : '/api/frames';
+        const urlPrefix = mobile ? '/frames-mobile/' : '/frames/';
+        const ver = mobile ? MOBILE_FRAME_VER : FRAME_VER;
+        let nextUrls = [];
+
         try {
-          const res = await fetch('/api/frames', { cache: 'no-store' });
+          const res = await fetch(apiEndpoint, { cache: 'no-store' });
           if (res.ok) {
             const names = await res.json();
-            if (Array.isArray(names) && names.length > 0) frameUrls = names.map((n) => `/frames/${encodeURIComponent(n)}?v=${FRAME_VER}`);
+            if (Array.isArray(names) && names.length > 0) nextUrls = names.map((n) => `${urlPrefix}${encodeURIComponent(n)}?v=${ver}`);
           }
         } catch {}
-        if (frameUrls.length === 0) frameUrls = defaultUrls();
+        if (gen !== loadGeneration) return;
+        if (nextUrls.length === 0) nextUrls = defaultUrls(mobile);
 
+        clearBitmaps();
+        frameUrls = nextUrls;
         totalFrames = frameUrls.length;
         blobs = new Array(totalFrames).fill(null);
         fetching = new Array(totalFrames).fill(false);
         bitmaps = new Array(totalFrames).fill(null);
         decoding = new Array(totalFrames).fill(false);
+        activeDecodes = 0;
+        drawnFrame = -1;
+        drawnWidth = 0;
+        drawnHeight = 0;
+        useTick = 0;
         pinnedKeyframes.clear();
+        const stride = getKeyframeStride();
         pinnedKeyframes.add(0); pinnedKeyframes.add(totalFrames - 1);
-        for (let i = 0; i < totalFrames; i += KEYFRAME_STRIDE) pinnedKeyframes.add(i);
+        for (let i = 0; i < totalFrames; i += stride) pinnedKeyframes.add(i);
 
-        resizeCanvas();
+        updateTargetFromScroll();
         currentFrame = targetFrame;
+        updateStageEffects();
+        startPreloading(gen);
+        kickLoop();
+      }
+
+      async function init() {
+        resizeCanvas();
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', resizeCanvas, { passive: true });
-        startPreloading();
-        kickLoop();
+        await loadFrameSet(isMobile());
       }
 
       init();
@@ -2438,48 +2621,6 @@
       } else {
         revealEls.forEach((el) => el.classList.add('in-view'));
       }
-    })();
-
-    /* ============================================================
-       3. REAL-TIME LIVE VISITOR PRESENCE COUNTER
-       Shows active count ONLY when someone is currently on the page
-       ============================================================ */
-    (() => {
-      const badge = document.getElementById('visitorBadge');
-      if (!badge) return;
-
-      const sid = (window.crypto && crypto.randomUUID)
-        ? crypto.randomUUID()
-        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-
-      const updateBadge = (count) => {
-        if (typeof count === 'number' && count > 0) {
-          badge.classList.remove('idle');
-          badge.textContent = `Live visit now: ${count}`;
-        } else {
-          badge.classList.add('idle');
-          badge.textContent = 'Live visit now: 0';
-        }
-      };
-
-      const ping = () => {
-        fetch(`/api/live?id=${encodeURIComponent(sid)}`, { method: 'POST', cache: 'no-store' })
-          .then((r) => r.ok ? r.json() : null)
-          .then((d) => { if (d) updateBadge(d.live); })
-          .catch(() => updateBadge(0));
-      };
-
-      ping();
-      const timer = setInterval(ping, 12000);
-
-      const leave = () => {
-        clearInterval(timer);
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(`/api/live/leave?id=${encodeURIComponent(sid)}`);
-        }
-      };
-      window.addEventListener('pagehide', leave);
-      window.addEventListener('beforeunload', leave);
     })();
   </script>
 </body>
