@@ -1,6 +1,6 @@
 param(
     [int]$Port = 3000,
-    [string]$FramesDir = "d:\Downloads\1797880850089644-jpg-frames"
+    [string]$FramesDir = "D:\Dream Here\my portfolioo\1797954617462523-jpg-frames"
 )
 
 $ErrorActionPreference = "Stop"
@@ -8,7 +8,7 @@ $RootDir = $PSScriptRoot
 
 $CandidateDirs = @(
     (Join-Path $RootDir "frames"),
-    (Join-Path $RootDir "1797880850089644-jpg-frames")
+    (Join-Path $RootDir "1797954617462523-jpg-frames")
 )
 foreach ($dir in $CandidateDirs) {
     if (Test-Path $dir) {
@@ -201,7 +201,7 @@ public class ScrollFramesServer
 
             if (rawPath.StartsWith("/frames/", StringComparison.OrdinalIgnoreCase))
             {
-                ServeSafeFromDir(res, _framesDir, rawPath.Substring("/frames/".Length), "public, max-age=86400, immutable");
+                ServeSafeFromDir(res, _framesDir, rawPath.Substring("/frames/".Length), "public, max-age=0, must-revalidate");
                 return;
             }
 
