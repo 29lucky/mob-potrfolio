@@ -2051,7 +2051,7 @@
 
   <script>
     /* ============================================================
-       1. MOBILE-OPTIMIZED ZERO-LAG 216-FRAME SCROLL ENGINE
+       1. MOBILE-OPTIMIZED ZERO-LAG 177-FRAME SCROLL ENGINE
        ============================================================ */
     (() => {
       const canvas = document.getElementById('canvas');
@@ -2062,7 +2062,7 @@
       const isPageMode = new URLSearchParams(window.location.search).has('page');
 
       const isMobile = () => window.innerWidth <= 760;
-      const DEFAULT_TOTAL = 216;
+      const DEFAULT_TOTAL = 177;
       const FETCH_CONCURRENCY = isMobile() ? 4 : 8;
       const DECODE_CONCURRENCY = isMobile() ? 2 : 3;
       const KEYFRAME_STRIDE = isMobile() ? 24 : 16;
@@ -2095,9 +2095,11 @@
       let viewW = 0, viewH = 0, canvasW = 0, canvasH = 0, decodeW = 0, decodeH = 0;
       const supportsBitmap = typeof createImageBitmap === 'function';
 
+      const FRAME_VER = '1797951468869449';
+
       function defaultUrls() {
         const list = [];
-        for (let i = 1; i <= DEFAULT_TOTAL; i++) list.push(`./1797880850089644-jpg-frames/ezgif-frame-${String(i).padStart(3, '0')}.jpg`);
+        for (let i = 1; i <= DEFAULT_TOTAL; i++) list.push(`./1797951468869449-jpg-frames/ezgif-frame-${String(i).padStart(3, '0')}.jpg?v=${FRAME_VER}`);
         return list;
       }
 
@@ -2186,18 +2188,28 @@
       }
 
       function drawImageFitted(img) {
-        const iw = img.width || img.naturalWidth || 1920;
-        const ih = img.height || img.naturalHeight || 1080;
+        const iw = img.width || img.naturalWidth || 720;
+        const ih = img.height || img.naturalHeight || 1280;
         const cw = canvasW, ch = canvasH;
         const viewportAspect = cw / Math.max(1, ch);
         const imageAspect = iw / Math.max(1, ih);
 
-        // Keep face framed on tall mobile screens using cover with center-top focus
+        // Portrait video on landscape desktop: contain so full WHO AM I? & face stay visible
+        const isPortraitVideo = imageAspect < 0.9;
+        const useContain = isPortraitVideo && viewportAspect > 1.05;
+
         let dw, dh;
-        if (viewportAspect < imageAspect) { dh = ch; dw = dh * imageAspect; }
-        else { dw = cw; dh = dw / imageAspect; }
+        if (useContain ? (viewportAspect > imageAspect) : (viewportAspect < imageAspect)) {
+          dh = ch; dw = dh * imageAspect;
+        } else {
+          dw = cw; dh = dw / imageAspect;
+        }
         const dx = (cw - dw) * 0.5;
-        const dy = (ch - dh) * 0.42;
+        const dy = (ch - dh) * (useContain ? 0.5 : 0.42);
+        if (useContain) {
+          ctx.fillStyle = '#000';
+          ctx.fillRect(0, 0, cw, ch);
+        }
         ctx.drawImage(img, dx, dy, dw, dh);
       }
 
@@ -2260,11 +2272,7 @@
         if (!blob || bitmaps[index] || decoding[index]) return;
         decoding[index] = true; activeDecodes++;
         try {
-          let bmp;
-          if (supportsBitmap && decodeW > 0 && decodeW < 1920) {
-            try { bmp = await createImageBitmap(blob, { resizeWidth: decodeW, resizeHeight: decodeH, resizeQuality: isMobile() ? 'medium' : 'high' }); }
-            catch { bmp = await createImageBitmap(blob); }
-          } else bmp = await createImageBitmap(blob);
+          const bmp = await createImageBitmap(blob);
 
           bitmaps[index] = bmp;
           bitmapUseOrder.set(index, ++useTick);
@@ -2298,7 +2306,7 @@
         if (blobs[index] || fetching[index]) return;
         fetching[index] = true;
         try {
-          const res = await fetch(frameUrls[index], { cache: 'force-cache' });
+          const res = await fetch(frameUrls[index], { cache: 'default' });
           if (!res.ok) return;
           blobs[index] = await res.blob();
           const dist = Math.abs(index - Math.round(targetFrame));
@@ -2337,7 +2345,7 @@
           const res = await fetch('/api/frames', { cache: 'no-store' });
           if (res.ok) {
             const names = await res.json();
-            if (Array.isArray(names) && names.length > 0) frameUrls = names.map((n) => `/frames/${encodeURIComponent(n)}`);
+            if (Array.isArray(names) && names.length > 0) frameUrls = names.map((n) => `/frames/${encodeURIComponent(n)}?v=${FRAME_VER}`);
           }
         } catch {}
         if (frameUrls.length === 0) frameUrls = defaultUrls();
