@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Active Page — Notes &amp; Links</title>
+<style>
+  :root{
+    --ink:#1b1d23;
+    --paper:#f6f3ec;
+    --paper-2:#ffffff;
+    --rule:#dcd6c6;
+    --saffron:#d9722c;
+    --saffron-dk:#ff00ff;
+    --green:#2f6b4f;
+    --green-dk:#010e08;
+    --blue:#2f5f8a;
+    --blue-dk:#193a56;
+    --muted:#73706a;
+    --chip:#efe9d8;
+    --shadow: 0 1px 0 rgba(0,0,0,0.04), 0 6px 16px rgba(27,29,35,0.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family: "Iowan Old Style","Georgia","Noto Serif",serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom: 96px;
+  }
+
+  /* ============== LOCK SCREEN ============== */
+  body.locked{
+    overflow:hidden;
+    height:100vh;
+  }
+  #appContent{
+    display:none;
+  }
+  body:not(.locked) #appContent{
+    display:block;
+  }
+  .lock-overlay{
+    position:fixed; inset:0; z-index:9999;
+    background:linear-gradient(135deg, #f6f3ec 0%, #efe4cc 100%);
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  body:not(.locked) .lock-overlay{
+    display:none;
+  }
+  .lock-card{
+    background:var(--paper-2);
+    border:1.5px solid var(--rule);
+    border-radius:16px;
+    padding:30px 24px;
+    width:100%;
+    max-width:360px;
+    text-align:center;
+    box-shadow: 0 16px 40px rgba(27,29,35,0.12);
+  }
+  .lock-card.shake{
+    animation: shake 0.35s ease;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-8px);}
+    50%{transform:translateX(8px);}
+    75%{transform:translateX(-6px);}
+  }
+  .lock-badge{
+    display:inline-block;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:800; font-size:12px; letter-spacing:0.14em;
+    color:#fff; background:var(--green-dk);
+    padding:5px 10px; border-radius:6px;
+    margin-bottom:14px;
+  }
+  .lock-card h2{
+    margin:0 0 6px; font-size:21px; color:var(--ink);
+  }
+  .lock-card p{
+    margin:0 0 20px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px; color:var(--muted);
+  }
+  .pw-wrap{
+    position:relative; margin-bottom:12px;
+  }
+  .pw-input{
+    width:100%;
+    padding:12px 42px 12px 14px;
+    border:1.5px solid var(--rule);
+    border-radius:10px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    background:var(--paper);
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  .pw-input:focus{
+    border-color:var(--green);
+    background:#fff;
+  }
+  .pw-toggle{
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    background:transparent; border:none; cursor:pointer;
+    font-size:16px; color:var(--muted); padding:4px;
+  }
+  .lock-btn{
+    width:100%;
+    padding:12px;
+    border:none; border-radius:10px;
+    background:var(--green-dk); color:#fff;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:14.5px; font-weight:700;
+    cursor:pointer;
+    transition: background .15s ease;
+  }
+  .lock-btn:hover{ background:var(--green); }
+  .lock-back{
+    display:inline-block;
+    margin-top:14px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+    text-decoration:none;
+  }
+  .lock-back:hover{ color:var(--ink); }
+  .lock-err{
+    margin-top:10px;
+    min-height:18px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px; font-weight:600;
+    color:#c62828;
+  }
+
+  /* ============== MAIN PAGE ============== */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(180deg, rgba(255, 179, 0, 0.97), rgba(255, 179, 0, 0.88));
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--rule);
+    padding: 14px 18px 12px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px; max-width:880px; margin:0 auto; flex-wrap:wrap;
+  }
+  .brand .mark{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:800; font-size:13px; letter-spacing:0.14em;
+    color:var(--paper-2); background:var(--green-dk);
+    padding:4px 8px; border-radius:4px;
+  }
+  .brand h1{
+    font-size:19px; margin:0; font-weight:700; letter-spacing:0.01em;
+  }
+  .brand .tag{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px; color:var(--muted); white-space:nowrap;
+    width:100%;
+    order:5;
+  }
+
+  /* Board switch */
+  .boardswitch{
+    margin-left:auto;
+    display:flex;
+    background:rgba(1,14,8,0.14);
+    border:1.5px solid rgba(1,14,8,0.35);
+    border-radius:999px;
+    padding:3px;
+    gap:2px;
+  }
+  .bs-opt{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px; font-weight:800;
+    border:none; background:transparent; color:var(--green-dk);
+    padding:7px 14px; border-radius:999px; cursor:pointer;
+    transition: all .15s ease;
+    letter-spacing:0.02em;
+  }
+  .bs-opt.active{
+    background:var(--green-dk); color:#fff;
+    box-shadow:0 3px 8px rgba(0,0,0,0.18);
+  }
+
+  .wrap{ max-width:880px; margin:0 auto; padding:22px 16px 0; }
+
+  .classrow{
+    display:flex; gap:8px; overflow-x:auto; padding:4px 2px 16px;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .classrow::-webkit-scrollbar{display:none;}
+  .classbtn{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    flex:0 0 auto;
+    border:1.5px solid var(--rule);
+    background:var(--paper-2);
+    color:var(--ink);
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:14.5px; font-weight:700;
+    cursor:pointer;
+    transition: all .15s ease;
+  }
+  .classbtn:hover{ border-color:var(--saffron); }
+  .classbtn.active{
+    background:var(--green-dk); border-color:var(--green-dk); color:#fff;
+  }
+
+  .bulkrow{
+    display:flex; gap:8px; margin: 0 0 14px; flex-wrap:wrap;
+  }
+  .bulkbtn{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px; font-weight:700;
+    border:1.5px solid var(--green);
+    background:var(--green);
+    color:#fff;
+    padding:9px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    transition: all .15s ease;
+  }
+  .bulkbtn:hover{ background:var(--green-dk); border-color:var(--green-dk); }
+  .bulkbtn-ghost{
+    background:transparent; color:var(--green-dk); border-color:var(--rule);
+  }
+  .bulkbtn-ghost:hover{ background:var(--paper-2); border-color:var(--green-dk); color:var(--green-dk); }
+
+  .section-block{ margin-bottom:26px; }
+  .section-head{
+    display:flex; align-items:center; gap:10px;
+    margin: 18px 0 10px;
+  }
+  .section-head .eyebrow{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px; font-weight:800; letter-spacing:0.12em;
+    color:var(--saffron-dk); text-transform:uppercase;
+  }
+  .section-head::after{
+    content:""; flex:1; height:1px; background:var(--rule);
+  }
+
+  .subject-grid{
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap:10px;
+  }
+  .subject-card{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:10px;
+    padding:12px 12px 12px 14px;
+    display:flex; align-items:center; gap:10px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .subject-card .chk{
+    flex:0 0 auto;
+    width:19px; height:19px;
+    border-radius:5px;
+    border:1.5px solid var(--rule);
+    background:var(--paper);
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: all .12s ease;
+  }
+  .subject-card .chk svg{ width:12px; height:12px; opacity:0; transition:opacity .12s ease; }
+  .subject-card.selected .chk{ background:var(--green); border-color:var(--green); }
+  .subject-card.selected .chk svg{ opacity:1; }
+  .subject-card.selected{ border-color:var(--green); }
+
+  .subject-card.all-card{
+    background: linear-gradient(135deg, #fff8ec, #fdf1de);
+    border:1.5px solid var(--saffron);
+  }
+  .subject-card.all-card .sname{ color:var(--saffron-dk); }
+  .subject-card.all-card.selected{ border-color:var(--green); }
+
+  .subject-info{ flex:1; min-width:0; cursor:pointer; }
+  .subject-info .sname{
+    font-weight:700; font-size:15.5px; line-height:1.25;
+  }
+  .subject-info .smeta{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11px; color:var(--muted); margin-top:2px;
+  }
+
+  .copybtn{
+    flex:0 0 auto;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px; font-weight:700;
+    border:1px solid var(--green-dk);
+    color:var(--green-dk);
+    background:transparent;
+    padding:7px 12px;
+    border-radius:7px;
+    cursor:pointer;
+    transition: all .12s ease;
+    white-space:nowrap;
+  }
+  .copybtn:hover{ background:var(--green-dk); color:#fff; }
+  .copybtn.done{ background:var(--green-dk); color:#fff; border-color:var(--green-dk); }
+
+  .empty{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    color:var(--muted); font-size:13.5px; padding:30px 4px; text-align:center;
+  }
+
+  .selectbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    display:flex; justify-content:center;
+    padding: 0 16px 18px;
+    pointer-events:none;
+  }
+  .selectbar-inner{
+    pointer-events:auto;
+    background:var(--green-dk);
+    color:#fff;
+    border-radius:14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    padding:10px 12px 10px 16px;
+    display:flex; align-items:center; gap:12px;
+    max-width:680px; width:100%;
+    transform: translateY(120%);
+    opacity:0;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+  }
+  .selectbar-inner.show{ transform: translateY(0); opacity:1; }
+  .selectbar-inner .count{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px; font-weight:700; flex:1;
+  }
+  .selectbar-inner .count b{ font-size:15px; }
+  .sb-btn{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px; font-weight:700;
+    border:none; border-radius:9px;
+    padding:9px 14px;
+    cursor:pointer;
+  }
+  .sb-clear{ background:rgba(255,255,255,0.12); color:#fff; }
+  .sb-clear:hover{ background:rgba(255,255,255,0.2); }
+  .sb-copy{ background:var(--saffron); color:#fff; }
+  .sb-copy:hover{ background:var(--saffron-dk); }
+  .sb-copy.done{ background:#fff; color:var(--green-dk); }
+
+  .toast{
+    position:fixed; top:18px; left:50%; transform:translateX(-50%) translateY(-12px);
+    background:var(--ink); color:#fff;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px; font-weight:600;
+    padding:10px 16px; border-radius:9px;
+    opacity:0; pointer-events:none;
+    transition: all .22s ease;
+    z-index:60;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (max-width:480px){
+    .brand h1{ font-size:16.5px; }
+    .brand .tag{ order:5; }
+    .subject-grid{ grid-template-columns: 1fr; }
+    .boardswitch{ margin-left:0; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ============== LOCK SCREEN ============== -->
+<div class="lock-overlay" id="lockOverlay">
+  <div class="lock-card" id="lockCard">
+    <span class="lock-badge">ME247 · 🔒 LOCKED</span>
+    <h2>Enter Password</h2>
+    <p>Page open karne ke liye sahi password dalein</p>
+    <div class="pw-wrap">
+      <input type="password" id="pwInput" class="pw-input" placeholder="Password dalein..." autocomplete="off">
+      <button type="button" class="pw-toggle" id="pwToggle" title="Show/Hide">👁️</button>
+    </div>
+    <button type="button" class="lock-btn" id="unlockBtn">Unlock Page</button>
+    <div class="lock-err" id="lockErr"></div>
+    <a class="lock-back" href="./index.html">← Back to Portfolio</a>
+  </div>
+</div>
+
+<!-- ============== MAIN APP CONTENT ============== -->
+<div id="appContent">
+  <div class="topbar">
+    <div class="brand">
+      <span class="mark">ME247</span>
+      <h1>Link Active Page</h1>
+      <div class="boardswitch" id="boardSwitch">
+        <button class="bs-opt active" data-board="bihar">B</button>
+        <button class="bs-opt" data-board="up">U</button>
+      </div>
+      <span class="tag" id="brandTag">Bihar Board · Notes, MCQs &amp; PYQs</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="classrow" id="classRow"></div>
+    <div class="bulkrow">
+      <button class="bulkbtn" id="selectAllBtn">✅ Select All Subjects (9th–12th)</button>
+      <button class="bulkbtn bulkbtn-ghost" id="clearAllBtn">Clear All</button>
+      <a class="bulkbtn bulkbtn-ghost" href="./index.html" style="text-decoration:none;">← Portfolio</a>
+    </div>
+    <div id="content"></div>
+  </div>
+
+  <div class="selectbar" id="selectbar">
+    <div class="selectbar-inner" id="selectbarInner">
+      <div class="count"><b id="selCount">0</b> selected</div>
+      <button class="sb-btn sb-clear" id="clearBtn">Clear</button>
+      <button class="sb-btn sb-copy" id="copySelBtn">Copy links</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============== LOCK SCRIPT ============== */
+const PAGE_PASSWORD = "Rishe@265";
+const pwInput = document.getElementById('pwInput');
+const pwToggle = document.getElementById('pwToggle');
+const unlockBtn = document.getElementById('unlockBtn');
+const lockErr = document.getElementById('lockErr');
+const lockCard = document.getElementById('lockCard');
+
+pwToggle.onclick = () => {
+  const isHidden = pwInput.type === 'password';
+  pwInput.type = isHidden ? 'text' : 'password';
+  pwToggle.textContent = isHidden ? '🙈' : '👁️';
+};
+
+function checkPassword(){
+  const val = pwInput.value.trim();
+  if(val === PAGE_PASSWORD){
+    document.body.classList.remove('locked');
+    lockErr.textContent = '';
+    pwInput.value = '';
+    showToast('Page unlocked ✓');
+  } else {
+    lockErr.textContent = 'Galat password! Phir se try karein.';
+    lockCard.classList.remove('shake');
+    void lockCard.offsetWidth;
+    lockCard.classList.add('shake');
+    pwInput.focus();
+  }
+}
+
+unlockBtn.onclick = checkPassword;
+pwInput.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') checkPassword();
+});
+
+/* ============== BIHAR BOARD DATA ============== */
+const DATA_BIHAR = {
+  "Class 9": {
+    "Theory": {
+      "__ALL__": "https://drive.google.com/drive/folders/13onXchbH6-yPeq1C9YnFfRu7pqVJaqcD?usp=sharing",
+      "Science": "https://drive.google.com/drive/folders/1jb3LGd85yqeNVI33ZPOoY6E-2RFiDyxR?usp=sharing",
+      "Social Science (SST)": "https://drive.google.com/drive/folders/18qbDSu7eJ_uLVyzLdj21_kqGohcfJ1rI?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1VOgsjmQ-1DmD_DtnxMwVDkNYZwDjoZQP?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1keMzLi4Wkd-OEeRisKJgb8-LmZJEO6pB?usp=sharing",
+      "English": ""
+    },
+    "Objective (MCQ)": {
+      "__ALL__": "https://drive.google.com/drive/folders/15JiACP0bDOpxQBvlPXzRrFiWLQOGSnqu?usp=drive_link",
+      "Science": "https://drive.google.com/drive/folders/1yOAFFzVPhaDZHSIPy0V3vTE6zO6I2t1y?usp=sharing",
+      "Social Science (SST)": "https://drive.google.com/drive/folders/1YMSrS7dzd3c8HWyxS3heqaxS1F7qQ7C?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1ML30_XvYKLV7Hk_oFRhfrKf4Mci-qBMT?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1Lb4rQzT3f4aWu6HzAzPkJXo4sH6ogn86?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/1MjPe7YGme2_mQ1nm9EMOebkjapgTfHbp?usp=sharing"
+    }
+  },
+  "Class 10": {
+    "Theory": {
+      "__ALL__": "https://drive.google.com/drive/folders/1W40ur8eD-jfgaZW7ERScs6N4OfR2cr09?usp=drive_link",
+      "Science": "https://drive.google.com/drive/folders/12r72nUC5ZkZQ0z5pZ4kaNtUgRaK0-UtA?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1kRcLIJMqX8ivToJ45cp0elUhjwv36Exl?usp=sharing",
+      "Social Science (SST)": "https://drive.google.com/drive/folders/1TSwvqqGGbwAzxt_K3ujHKNTudIpWwYg9?usp=sharing",
+      "Sanskrit": "https://drive.google.com/drive/folders/1bkgYy43-OtJywvlGZbZ2fJ4BWiLJ6A1m?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1VucaX1RZx6p2-kW2uouEJhAXelR-lke6?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/14_XVDurqxW7WK0jnEXUDI-c59hjI41uu?usp=sharing"
+    },
+    "Objective (MCQ)": {
+      "__ALL__": "https://drive.google.com/drive/folders/1sg1veh1ty4ia46qNs-g7PqJPGLVagtc6?usp=sharing",
+      "New": "https://drive.google.com/drive/folders/1cvanwdwju8rlsX8n01S9M0tgWGcF-5nP?usp=sharing",
+      "Science": "https://drive.google.com/drive/folders/1wyPNEkUWPJPtjaFPQ9e0Z0d3vy_9MtBG?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1oEcN-n-mJe34p74SSF2YQ5YkPGvtkFbx?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/13TOkYufrvwH_eRHhXmYKsG230d77Cbjp?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/1e9LqRnRHJIcM5BbGQQ_He00WSXN1pmdm?usp=sharing",
+      "SST": "https://drive.google.com/drive/folders/1_Jbs3Mef4XqPyLZEk86dtNRacc_nqmFx?usp=sharing",
+      "Sanskrit": "https://drive.google.com/drive/folders/1a8F650FQa5uddZw6AwQfnXSmROyzgbOu?usp=sharing"
+    }
+  },
+  "Class 11": {
+    "Theory": {
+      "__ALL__": "https://drive.google.com/drive/folders/1DGTmq5BJofk47Sw2ln3ZR-7Dc5_ERlPH?usp=sharing",
+      "Physics": "https://drive.google.com/drive/folders/1GImC00P_MirU4ycJkb6FAMTbOFeToQ6N?usp=sharing",
+      "Chemistry": "https://drive.google.com/drive/folders/1xEbz3sNqJrtQsEKKhmtKNKdrw5tgd4zp?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1UfF6FC7cb1WqAnpBlsbtTVnrcEthnp5-?usp=drive_link",
+      "Biology": "https://drive.google.com/drive/folders/1Ev4Wgtt7MSbmmYHcvZCxH733snqVAtDd?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1aQoaWtxuH8TlwJD2vom6STETNBCoq0H_?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/1uUSOmtqGbbywj-j6h79-w7itCMt3n1zM?usp=sharing"
+    },
+    "Objective (MCQ)": {
+      "__ALL__": "https://drive.google.com/drive/folders/1rKlPSVA5DV2OsfAGtHnCmk2aLFUfcgTB?usp=sharing",
+      "Physics": "https://drive.google.com/drive/folders/1nx0ttsBT2v2WiFpRxyVupIyHj0teTRYE?usp=sharing",
+      "Chemistry": "https://drive.google.com/drive/folders/1AN6z9qc9qFuM0v6rIQtkfXc-LCMLHqhU?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1AaoI9-V1HA0aLcPmj6Kn6-fVpcmD6OeC?usp=sharing",
+      "Biology": "https://drive.google.com/drive/folders/1Nqjb91GxFoGuLrzPSFFm7ldciyDKcypy?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1S8Xoe22bisTEzOtwUCRG7wtYhhxHx4IX?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/1jolEpmU70XxuSpES0aGPImhJsSJYdq6z?usp=sharing"
+    }
+  },
+  "Class 12": {
+    "Theory": {
+      "__ALL__": "https://drive.google.com/drive/folders/1wG8iQevjiWnndLo-nzVtlzvqjlhCTx03?usp=sharing",
+      "Physics": "https://drive.google.com/drive/folders/1WAc4UwUNjPvo4supz99LMJX5Lxaqs4xW?usp=sharing",
+      "Chemistry": "https://drive.google.com/drive/folders/1Dvud61o82LoI85SH8KPqDKbHtYWYU5hl?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1gc4xTDiYa8Pb-gDQD3MaM6pW_QsBiicw?usp=sharing",
+      "Biology": "https://drive.google.com/drive/folders/1lzcxBhkNJe70cJDm-ddYbW7Nw6Hcy9VB?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/16EeQ8XaYYe-7B6SLT8mKSLaMSBT3tREk?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/11olhSviQoyqGEuEEOOcFnbKpCVZkxPZH?usp=sharing"
+    },
+    "Objective (MCQ)": {
+      "__ALL__": "https://drive.google.com/drive/folders/1P_F7MKihwD0Y7EylMKoRktusMvcYfHJT?usp=sharing",
+      "Physics": "https://drive.google.com/drive/folders/1GpqWvbTKjxJcqjKVRXiCpFgzj1PG47Cu?usp=sharing",
+      "Chemistry": "https://drive.google.com/drive/folders/1vi8IEvdV3V0I9V5QTMe54h7YxHd9cWBT?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1LursBU2iv8gJI9am6WCgMICEA-i792E-?usp=sharing",
+      "Biology": "https://drive.google.com/drive/folders/1v0n8SgmwUEaIIq_uBR1Z_d7pFCD2YeH-?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1Oo3Ja_ScSy6d_YMTw1DzwiH3sBPltBRc?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/1FEHPkD3l11-DIGzxW3Relw9VxhrLEVRp?usp=sharing"
+    }
+  },
+  "Class 12 Arts": {
+    "Objective (MCQ)": {
+      "__ALL__": "https://drive.google.com/drive/folders/1WoI8YQ8GE6LLgtdyR89eRLzm8A_yo1Oy?usp=sharing",
+      "Grammar": "https://drive.google.com/drive/folders/1hAsbfuBX6J5sHeizwjJHktPnDHn7e5aa?usp=sharing"
+    }
+  },
+  "Update": {
+    "Update": {
+      "__ALL__": "https://drive.google.com/drive/folders/1KHezKdayIeGoWExVdu4BV-Y0_0HO4jby?usp=sharing"
+    }
+  },
+  "Video Lectures": {
+    "Videos": {
+      "__ALL__": "https://drive.google.com/drive/folders/1xsTm6MVu_H0gJPZMwczF2Bokg22Wq_ns?usp=sharing"
+    }
+  }
+};
+const CLASS_ORDER_BIHAR = ["Class 9","Class 10","Class 11","Class 12","Class 12 Arts","Update","Video Lectures"];
+const SECTION_ORDER_BIHAR = {
+  "Class 9": ["Theory","Objective (MCQ)"],
+  "Class 10": ["Theory","Objective (MCQ)"],
+  "Class 11": ["Theory","Objective (MCQ)"],
+  "Class 12": ["Theory","Objective (MCQ)"],
+  "Class 12 Arts": ["Objective (MCQ)"],
+  "Update": ["Update"],
+  "Video Lectures": ["Videos"]
+};
+
+/* ============== UP BOARD DATA ============== */
+const DATA_UP = {
+  "Class 9": {
+    "Theory": {
+      "__ALL__": "https://drive.google.com/drive/folders/1AUCnW7rf9119G3IWoCC4JnhrWdhdjCZ2?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1keMzLi4Wkd-OEeRisKJgb8-LmZJEO6pB?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1VOgsjmQ-1DmD_DtnxMwVDkNYZwDjoZQP?usp=sharing",
+      "Science": "https://drive.google.com/drive/folders/1jb3LGd85yqeNVI33ZPOoY6E-2RFiDyxR?usp=sharing",
+      "Social Science (SST)": "https://drive.google.com/drive/folders/18qbDSu7eJ_uLVyzLdj21_kqGohcfJ1rI?usp=sharing"
+    },
+    "Objective (MCQ)": {
+      "__ALL__": "https://drive.google.com/drive/folders/1vO3ti2lP6JA9N6nRB4e489TVZ5mV_Dbk?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/1MjPe7YGme2_mQ1nm9EMOebkjapgTfHbp?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1Lb4rQzT3f4aWu6HzAzPkJXo4sH6ogn86?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1ML30_XvYKLV7Hk_oFRhfrKf4Mci-qBMT?usp=sharing",
+      "Science": "https://drive.google.com/drive/folders/1yOAFFzVPhaDZHSIPy0V3vTE6zO6I2t1y?usp=sharing",
+      "Social Science (SST)": "https://drive.google.com/drive/folders/1YMSrS7dzd3c8HWyxS3heqaxS1F7qQ7C?usp=sharing"
+    }
+  },
+  "Class 10": {
+    "Theory": {
+      "__ALL__": "https://drive.google.com/drive/folders/1vicNDTyXfRhgloyockzn_X3D7tHTLkph?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1McP72ZATK2Ek54QN5QB6GYvOoIqy5poS?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/1Y6FQhfR15K0jTepxuo_lY0sh8-ZQ_OES?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1ehB1WoC-1WpLbltDFa5_dgZDA2HlEpdp?usp=sharing",
+      "Social Science (SST)": "https://drive.google.com/drive/folders/1W3UjK6mR_wapFlaHGe1463Zsq1K64Za8?usp=sharing",
+      "Science": "https://drive.google.com/drive/folders/1hV_keFU27wd7GMhODkn8yPOn0Urb7PpT?usp=sharing"
+    },
+    "Objective (MCQ)": {
+      "__ALL__": "https://drive.google.com/drive/folders/1Cd3svnjSLvYk4-de58kxbzIRE7kSQfdC?usp=sharing",
+      "Social Science (SST)": "https://drive.google.com/drive/folders/1F96LS5nM459zctRor_Lckay3X0qVcyhY?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1i2La_eWfOSS0BOoJYf67iWFBdcDySOxq?usp=sharing",
+      "Science": "https://drive.google.com/drive/folders/1R0auQZRZVl9YmNKpP1ssHaf2DeHplTZ9?usp=sharing"
+    }
+  },
+  "Class 11": {
+    "Theory": {
+      "__ALL__": "https://drive.google.com/drive/folders/1eS8965s3HCFQgxfG1WWj0Gt5tn-G0Ycc?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1Fqq07wZT5ZF7T78x_IHOjtFmyOJRHsDw?usp=sharing",
+      "Biology": "https://drive.google.com/drive/folders/1_fyKuLI3qO8box9T4Ct7fysKyP91ELrD?usp=sharing",
+      "Physics": "https://drive.google.com/drive/folders/1FwUJbCeJQyUY77BjFKc71OAUzQMgF06U?usp=sharing",
+      "Chemistry": "https://drive.google.com/drive/folders/1UXu8LTovlqBQff-EnN5ND__ZRXnwMOCT?usp=sharing"
+    },
+    "Objective (MCQ)": {
+      "__ALL__": "https://drive.google.com/drive/folders/1qfpTI5hmu3y0sdXlQRXzv3cQeEUouxDb?usp=sharing",
+      "Biology": "https://drive.google.com/drive/folders/1hIJquqVmnr3Csayx6dRBVwGYyVizAbgj?usp=sharing",
+      "Chemistry": "https://drive.google.com/drive/folders/1lArdeHNWuSkWh10nSAl-KQ8DSykKbdvv?usp=sharing",
+      "Physics": "https://drive.google.com/drive/folders/1LpASwFkhirYOk6CyfGQIKporp3MJOoKW?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1fNhVGqRMpkJf-yJPzc2iScWZVL5DYtbd?usp=sharing"
+    }
+  },
+  "Class 12": {
+    "Theory": {
+      "__ALL__": "https://drive.google.com/drive/folders/1Or56787vI4BAu_fwDywl10rPkZ3Fns3A?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1L639-OKimAhRV7UuAJfo6TvJJ_YmhBKu?usp=sharing",
+      "Biology": "https://drive.google.com/drive/folders/1mBD61CTNvLV0xn6hSaZKo8MVQyAHYbre?usp=sharing",
+      "Physics": "https://drive.google.com/drive/folders/1hQMODx2IVQIhaE6GHAlci7UYmdfuBkaH?usp=sharing",
+      "Chemistry": "https://drive.google.com/drive/folders/1czEzpCK2VGqFuvspW1yQADxSZsfyjUqN?usp=sharing",
+      "Hindi": "https://drive.google.com/drive/folders/1N9qoT4qG7p8T8lu01kwHws2pudCZL8Ww?usp=sharing",
+      "English": "https://drive.google.com/drive/folders/1Th4-8cUG6fIA3shKFOdlMqfdNWpE6pZy?usp=sharing"
+    },
+    "Objective (MCQ)": {
+      "__ALL__": "https://drive.google.com/drive/folders/1sM2Es-otJa0REcfi-ssBlHRiYGt2XMDf?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1vpGAfMQs9Zcj7exOKnrNRE3EK2IPktAd?usp=sharing",
+      "Biology": "https://drive.google.com/drive/folders/1HlNMYWi7-h_G82H3TSUXtND_O0hEOK1a?usp=sharing",
+      "Chemistry": "https://drive.google.com/drive/folders/1jn3vCju4YxZLJjfbhu60GlJ-VCY3ap2q?usp=sharing",
+      "Physics": "https://drive.google.com/drive/folders/1VGkGgb8x0P5dse9RR5b0_4UYYy3sr1G0?usp=sharing"
+    }
+  },
+  "Video Lectures": {
+    "Videos": {
+      "__ALL__": "https://drive.google.com/drive/folders/1xsTm6MVu_H0gJPZMwczF2Bokg22Wq_ns?usp=sharing"
+    }
+  },
+  "Update": {
+    "Update": {
+      "__ALL__": "https://drive.google.com/drive/folders/19NHhfUEHiDcJSdiE9Tu1ENk-AeOsIBBe?usp=sharing"
+    }
+  }
+};
+const CLASS_ORDER_UP = ["Class 9","Class 10","Class 11","Class 12","Update","Video Lectures"];
+const SECTION_ORDER_UP = {
+  "Class 9": ["Theory","Objective (MCQ)"],
+  "Class 10": ["Theory","Objective (MCQ)"],
+  "Class 11": ["Theory","Objective (MCQ)"],
+  "Class 12": ["Theory","Objective (MCQ)"],
+  "Update": ["Update"],
+  "Video Lectures": ["Videos"]
+};
+
+const BOARDS = {
+  bihar: { label: "Bihar Board", tag: "Bihar Board · Notes, MCQs & PYQs", data: DATA_BIHAR, classOrder: CLASS_ORDER_BIHAR, sectionOrder: SECTION_ORDER_BIHAR },
+  up:    { label: "UP Board",    tag: "UP Board · Notes & MCQs",          data: DATA_UP,    classOrder: CLASS_ORDER_UP,    sectionOrder: SECTION_ORDER_UP }
+};
+
+let activeBoard = "bihar";
+let activeClass = BOARDS[activeBoard].classOrder.find(c => BOARDS[activeBoard].data[c]);
+const selected = new Map();
+
+function ordinal(cls){
+  if(cls === "Video Lectures") return "Video Lectures";
+  if(cls === "Update") return "Update";
+  if(cls.includes("Arts")){
+    const n = cls.replace("Class ", "").replace(" Arts", "").trim();
+    return `Class ${n}th Arts`;
+  }
+  const n = cls.replace("Class ", "").trim();
+  return `Class ${n}th`;
+}
+function keyFor(board, cls, sec, subj){ return board + "|" + cls + "|" + sec + "|" + subj; }
+
+const LABEL_OVERRIDES = {
+  "Class 12 Arts|Objective (MCQ)|Grammar": "Grammar MCQ",
+  "Video Lectures|Videos|__ALL__": "Video for Editable file",
+  "Update|Update|__ALL__": "Update"
+};
+
+function labelFor(cls, sec, subj){
+  const override = LABEL_OVERRIDES[cls + "|" + sec + "|" + subj];
+  if(override) return override;
+
+  const secShort = sec.toLowerCase().includes("mcq") || sec.toLowerCase().includes("objective") ? "MCQ" : (sec === "Videos" ? "Video" : "Theory");
+  const clsLabel = ordinal(cls);
+  if(subj === "__ALL__"){
+    return `${clsLabel} All Subjects ${secShort}`;
+  }
+  return `${clsLabel} ${subj} ${secShort}`;
+}
+
+function renderClassRow(){
+  const row = document.getElementById('classRow');
+  row.innerHTML = '';
+  const board = BOARDS[activeBoard];
+  board.classOrder.filter(c => board.data[c]).forEach(cls => {
+    const btn = document.createElement('button');
+    btn.className = 'classbtn' + (cls === activeClass ? ' active' : '');
+    btn.textContent = cls;
+    btn.onclick = () => { activeClass = cls; renderClassRow(); renderContent(); };
+    row.appendChild(btn);
+  });
+}
+
+function checkSvg(){
+  return '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12.5L9 17.5L20 6.5" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+function renderContent(){
+  const content = document.getElementById('content');
+  content.innerHTML = '';
+  const board = BOARDS[activeBoard];
+  const classData = board.data[activeClass];
+  if(!classData){ content.innerHTML = '<div class="empty">No material yet for this class.</div>'; return; }
+
+  const sections = (board.sectionOrder[activeClass] || Object.keys(classData)).filter(s => classData[s]);
+  let renderedAny = false;
+
+  sections.forEach(sec => {
+    const subjects = classData[sec];
+    const subjectKeys = Object.keys(subjects)
+      .filter(subj => subjects[subj] && subjects[subj].trim() !== '')
+      .sort((a,b) => {
+        if(a === "__ALL__") return -1;
+        if(b === "__ALL__") return 1;
+        return a.localeCompare(b);
+      });
+
+    if(subjectKeys.length === 0) return;
+
+    renderedAny = true;
+
+    const block = document.createElement('div');
+    block.className = 'section-block';
+
+    const head = document.createElement('div');
+    head.className = 'section-head';
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'eyebrow';
+    eyebrow.textContent = sec;
+    head.appendChild(eyebrow);
+    block.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'subject-grid';
+
+    subjectKeys.forEach(subj => {
+      const url = subjects[subj];
+      const k = keyFor(activeBoard, activeClass, sec, subj);
+      const isSelected = selected.has(k);
+      const isAll = subj === "__ALL__";
+      const displayName = isAll ? "📦 All Subjects" : subj;
+
+      const card = document.createElement('div');
+      card.className = 'subject-card' + (isSelected ? ' selected' : '') + (isAll ? ' all-card' : '');
+
+      const chk = document.createElement('div');
+      chk.className = 'chk';
+      chk.innerHTML = checkSvg();
+      chk.onclick = (e) => { e.stopPropagation(); toggleSelect(activeClass, sec, subj, url); };
+
+      const info = document.createElement('div');
+      info.className = 'subject-info';
+      info.innerHTML = `<div class="sname">${displayName}</div><div class="smeta">${ordinal(activeClass)} · ${sec}</div>`;
+      info.onclick = () => toggleSelect(activeClass, sec, subj, url);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'copybtn';
+      copyBtn.textContent = 'Copy link';
+      copyBtn.onclick = (e) => {
+        e.stopPropagation();
+        copyText(buildSingleText(activeClass, sec, subj, url), () => {
+          copyBtn.textContent = 'Copied ✓';
+          copyBtn.classList.add('done');
+          showToast(`Copied: ${labelFor(activeClass, sec, subj)}`);
+          setTimeout(() => { copyBtn.textContent = 'Copy link'; copyBtn.classList.remove('done'); }, 1400);
+        });
+      };
+
+      card.appendChild(chk);
+      card.appendChild(info);
+      card.appendChild(copyBtn);
+      grid.appendChild(card);
+    });
+
+    block.appendChild(grid);
+    content.appendChild(block);
+  });
+
+  if(!renderedAny){
+    content.innerHTML = '<div class="empty">No material uploaded yet for this class. Check back soon.</div>';
+  }
+}
+
+function toggleSelect(cls, sec, subj, url){
+  const k = keyFor(activeBoard, cls, sec, subj);
+  if(selected.has(k)){
+    selected.delete(k);
+  } else {
+    selected.set(k, { label: labelFor(cls, sec, subj), url });
+  }
+  renderContent();
+  renderSelectBar();
+}
+
+function renderSelectBar(){
+  const bar = document.getElementById('selectbarInner');
+  const count = document.getElementById('selCount');
+  count.textContent = selected.size;
+  if(selected.size > 0){
+    bar.classList.add('show');
+  } else {
+    bar.classList.remove('show');
+  }
+}
+
+function buildSingleText(cls, sec, subj, url){
+  return `${labelFor(cls, sec, subj)}\n${url}`;
+}
+
+function buildSelectedText(){
+  let lines = [];
+  selected.forEach(item => {
+    lines.push(item.label);
+    lines.push(item.url);
+    lines.push('');
+  });
+  return lines.join('\n').trim();
+}
+
+function copyText(text, onDone){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+  } else {
+    fallbackCopy(text, onDone);
+  }
+}
+
+function fallbackCopy(text, onDone){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  onDone();
+}
+
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+document.getElementById('clearBtn').onclick = () => {
+  selected.clear();
+  renderContent();
+  renderSelectBar();
+};
+
+document.getElementById('clearAllBtn').onclick = () => {
+  selected.clear();
+  renderContent();
+  renderSelectBar();
+  showToast('Selection cleared');
+};
+
+document.getElementById('copySelBtn').onclick = () => {
+  if(selected.size === 0) return;
+  const btn = document.getElementById('copySelBtn');
+  copyText(buildSelectedText(), () => {
+    btn.textContent = 'Copied ✓';
+    btn.classList.add('done');
+    showToast(`Copied ${selected.size} links ✓`);
+    setTimeout(() => { btn.textContent = 'Copy links'; btn.classList.remove('done'); }, 1500);
+  });
+};
+
+const BULK_SELECT_CLASSES = ["Class 9","Class 10","Class 11","Class 12"];
+
+document.getElementById('selectAllBtn').onclick = () => {
+  const board = BOARDS[activeBoard];
+  let added = 0;
+  BULK_SELECT_CLASSES.forEach(cls => {
+    const classData = board.data[cls];
+    if(!classData) return;
+    const sections = board.sectionOrder[cls] || Object.keys(classData);
+    sections.forEach(sec => {
+      const subjects = classData[sec];
+      if(!subjects) return;
+      const url = subjects["__ALL__"];
+      if(!url || url.trim() === '') return;
+      const k = keyFor(activeBoard, cls, sec, "__ALL__");
+      if(!selected.has(k)){
+        selected.set(k, { label: labelFor(cls, sec, "__ALL__"), url });
+        added++;
+      }
+    });
+  });
+  renderContent();
+  renderSelectBar();
+  showToast(added > 0 ? `Selected ${added} All-Subjects packs ✓` : 'Already selected!');
+};
+
+document.querySelectorAll('#boardSwitch .bs-opt').forEach(btn => {
+  btn.onclick = () => {
+    const nextBoard = btn.dataset.board;
+    if(nextBoard === activeBoard) return;
+    activeBoard = nextBoard;
+    document.querySelectorAll('#boardSwitch .bs-opt').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('brandTag').textContent = BOARDS[activeBoard].tag;
+    activeClass = BOARDS[activeBoard].classOrder.find(c => BOARDS[activeBoard].data[c]);
+    renderClassRow();
+    renderContent();
+    showToast(`Switched to ${BOARDS[activeBoard].label}`);
+  };
+});
+
+renderClassRow();
+renderContent();
+renderSelectBar();
+</script>
+</body>
+</html>
