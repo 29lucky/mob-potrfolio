@@ -1,6 +1,6 @@
 param(
     [int]$Port = 3000,
-    [string]$FramesDir = "D:\Dream Here\my portfolioo - Copy\1797951468869449-jpg-frames"
+    [string]$FramesDir = "D:\Dream Here\my portfolioo - Copy\1797956272271750-jpg-frames"
 )
 
 $ErrorActionPreference = "Stop"
@@ -8,7 +8,7 @@ $RootDir = $PSScriptRoot
 
 $CandidateDirs = @(
     (Join-Path $RootDir "frames"),
-    (Join-Path $RootDir "1797951468869449-jpg-frames")
+    (Join-Path $RootDir "1797956272271750-jpg-frames")
 )
 foreach ($dir in $CandidateDirs) {
     if (Test-Path $dir) {
@@ -62,7 +62,7 @@ public class ScrollFramesServer
         _frameNames = Directory.Exists(_framesDir)
             ? Directory.GetFiles(_framesDir)
                 .Select(Path.GetFileName)
-                .Where(name => Regex.IsMatch(name, @"\.(jpg|jpeg|png|webp)$", RegexOptions.IgnoreCase))
+                .Where(name => Regex.IsMatch(name, @"^ezgif-frame-\d+\.(jpg|jpeg|png|webp)$", RegexOptions.IgnoreCase))
                 .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
                 .ToArray()
             : new string[0];
