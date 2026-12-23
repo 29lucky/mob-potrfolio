@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formlink — Join the project team</title>
+<meta name="claude:search" content="A joining form for people who want to work together on tech projects. Visitors enter their name and contact, pick skills and level, and send the details as a WhatsApp message.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1fb;--ink:#161a3a;--card:#fff;--line:#b9c0e0;--accent:#3440c9;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10132b;--ink:#eceefd;--card:#1a1e40;--line:#444b80;--accent:#a9b1ff;--on:#10132b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10132b;--ink:#eceefd;--card:#1a1e40;--line:#444b80;--accent:#a9b1ff;--on:#10132b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+.close-btn{position:fixed;top:max(14px,env(safe-area-inset-top,14px));right:max(14px,env(safe-area-inset-right,14px));z-index:50;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:26px;font-weight:600;line-height:1;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .15s ease,background .15s ease,color .15s ease}
+.close-btn:hover{transform:scale(1.06);background:var(--accent);color:var(--on);border-color:var(--accent)}
+.close-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:34rem;margin:auto;padding:3.5rem 1.25rem 2.5rem}
+h1{font-size:clamp(2.2rem,9vw,3.4rem);line-height:1;margin:0 0 .75rem;font-weight:800}
+label,legend{display:block;font-weight:600;margin:1.25rem 0 .4rem;padding:0}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:.75rem;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{margin:0;font-weight:400;cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:.5rem .9rem;border:1.5px solid var(--line);border-radius:99px;background:var(--card)}
+.chips input:checked+span{background:#15803d;border-color:#15803d;color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+button,.send{display:block;width:100%;margin-top:1.5rem;padding:.9rem;font:600 1.05rem inherit;font-family:inherit;text-align:center;text-decoration:none;background:var(--accent);color:var(--on);border:0;border-radius:8px;cursor:pointer}
+#err{font-weight:600}
+#wa{background:#25d366;color:#08210f}
+#ig{background:linear-gradient(45deg,#f58529,#dd2a7b 45%,#8134af 75%,#515bd4);color:#fff}
+</style>
+</head>
+<body>
+<a class="close-btn" href="../index.html" aria-label="Close form and open portfolio" title="Close &amp; Open Portfolio">&times;</a>
+<main>
+<h1>Let’s build projects together</h1>
+<p style="font-size:1.15rem;font-weight:600">We have projects and clients. Full, partial or beginner-level knowledge, everyone can apply.</p>
+<form id="f" novalidate>
+<label for="n">Your name</label><input type="text" id="n" autocomplete="name">
+<label for="p">WhatsApp number (optional)</label><input type="tel" id="p" autocomplete="tel">
+<fieldset><legend>What do you know?</legend><div class="chips" id="skills"></div></fieldset>
+<label for="l">Your level</label>
+<select id="l"><option>Beginner</option><option>Partial knowledge</option><option>Full knowledge</option></select>
+<fieldset><legend>Have you worked with any client before?</legend><div class="chips"><label><input type="radio" name="c" value="Yes"><span>Yes</span></label><label><input type="radio" name="c" value="No"><span>No</span></label></div></fieldset>
+<label for="w">Anything you have made? (optional)</label><textarea id="w" rows="3"></textarea>
+<p id="err" role="alert"></p>
+</form>
+<p id="note">For Instagram, paste the copied message in the chat and press send.</p>
+<a class="send" id="wa" href="https://wa.me/918969884164" target="_blank" rel="noopener">Send on WhatsApp</a>
+<a class="send" id="ig" href="https://ig.me/m/hyerishe" target="_blank" rel="noopener">Send on Instagram</a>
+<label for="m">Your message (press and hold to copy)</label><textarea id="m" rows="7" readonly></textarea>
+</main>
+<script>
+const NUMBER = "918969884164";
+const $ = id => document.getElementById(id);
+["AI automation","Vibe coding","SaaS development","Digital product sales","Backend development","UGC avatars","Full stack development","Performance marketing"].forEach(s => {
+  const l = document.createElement("label");
+  l.innerHTML = '<input type="checkbox"><span></span>';
+  l.firstChild.value = s; l.lastChild.textContent = s;
+  $("skills").appendChild(l);
+});
+function build() {
+  const skills = [...document.querySelectorAll("#skills input:checked")].map(i => i.value);
+  const name = $("n").value.trim(), phone = $("p").value.trim();
+  const ok = name && skills.length;
+  const msg = `Hi, I want to join the project team.\nName: ${name}\nWhatsApp: ${phone || "-"}\nSkills: ${skills.join(", ")}\nLevel: ${$("l").value}\nWorked with a client: ${document.querySelector("input[name=c]:checked")?.value || "-"}\nWork: ${$("w").value.trim() || "-"}`;
+  $("m").value = msg;
+  $("wa").href = "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(msg);
+  return ok;
+}
+$("f").addEventListener("submit", e => e.preventDefault());
+$("f").addEventListener("input", () => { $("err").textContent = ""; build(); });
+["wa", "ig"].forEach(id => $(id).addEventListener("click", e => {
+  if (!build()) {
+    e.preventDefault();
+    $("err").textContent = "Add your name and pick at least one skill.";
+    $("err").scrollIntoView({block: "center"});
+    return;
+  }
+  if (id === "ig") {
+    $("m").select();
+    try { navigator.clipboard.writeText($("m").value).catch(() => {}); } catch (x) {}
+  }
+}));
+build();
+</script>
+</body>
+</html>
