@@ -12,10 +12,15 @@
 :root[data-theme=dark]{--bg:#10132b;--ink:#eceefd;--card:#1a1e40;--line:#444b80;--accent:#a9b1ff;--on:#10132b;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-.close-btn{position:fixed;top:max(14px,env(safe-area-inset-top,14px));right:max(14px,env(safe-area-inset-right,14px));z-index:50;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:26px;font-weight:600;line-height:1;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .15s ease,background .15s ease,color .15s ease}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:34rem;margin:0 auto;padding:max(14px,env(safe-area-inset-top,14px)) 1.25rem 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-logo{width:38px;height:38px;border-radius:10px;object-fit:cover;border:1.5px solid var(--line);display:block}
+.brand-word{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+.brand-word span{color:#ff253a}
+.close-btn{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:24px;font-weight:600;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:transform .15s ease,background .15s ease,color .15s ease}
 .close-btn:hover{transform:scale(1.06);background:var(--accent);color:var(--on);border-color:var(--accent)}
-.close-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-main{max-width:34rem;margin:auto;padding:3.5rem 1.25rem 2.5rem}
+.close-btn:focus-visible,.brand:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:34rem;margin:auto;padding:.75rem 1.25rem 2.5rem}
 h1{font-size:clamp(2.2rem,9vw,3.4rem);line-height:1;margin:0 0 .75rem;font-weight:800}
 label,legend{display:block;font-weight:600;margin:1.25rem 0 .4rem;padding:0}
 input[type=text],input[type=tel],select,textarea{width:100%;padding:.75rem;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px}
@@ -33,7 +38,13 @@ button,.send{display:block;width:100%;margin-top:1.5rem;padding:.9rem;font:600 1
 </style>
 </head>
 <body>
-<a class="close-btn" href="../index.html" aria-label="Close form and open portfolio" title="Close &amp; Open Portfolio">&times;</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Luckye — Open Portfolio">
+    <img class="brand-logo" src="../assets/logo.jpg" alt="Luckye logo" width="38" height="38">
+    <span class="brand-word"><span>L</span>uckye</span>
+  </a>
+  <a class="close-btn" href="../index.html" aria-label="Close form and open portfolio" title="Close &amp; Open Portfolio">&times;</a>
+</header>
 <main>
 <h1>Let’s build projects together</h1>
 <p style="font-size:1.15rem;font-weight:600">We have projects and clients. Full, partial or beginner-level knowledge, everyone can apply.</p>
