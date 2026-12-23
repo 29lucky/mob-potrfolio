@@ -396,8 +396,9 @@
       <div class="boardswitch" id="boardSwitch">
         <button class="bs-opt active" data-board="bihar">B</button>
         <button class="bs-opt" data-board="up">U</button>
+        <button class="bs-opt" data-board="jac">J</button>
       </div>
-      <span class="tag" id="brandTag">Bihar Board · Notes, MCQs &amp; PYQs</span>
+      <span class="tag" id="brandTag">Bihar Board (BSEB) · Notes, MCQs &amp; PYQs</span>
     </div>
   </div>
 
@@ -657,9 +658,75 @@ const SECTION_ORDER_UP = {
   "Video Lectures": ["Videos"]
 };
 
+/* ============== JAC BOARD DATA ============== */
+const DATA_JAC = {
+  "Class 9": {
+    "Objective (MCQ)": {
+      "Science": "https://drive.google.com/drive/folders/1BxTeg2vdI3YbxLaE82Alg7NzjMYOwWyC?usp=sharing",
+      "Mathematics": "https://drive.google.com/drive/folders/1o41Ud3ffLY2FK1W-7mwhw60bVxTmDN81?usp=drive_link",
+      "SST": "https://drive.google.com/drive/folders/1ViP1Wg-5B-U2qqbLwOotAOi3gEYDLGvH?usp=drive_link"
+    },
+    "Theory": {
+      "Science": "https://drive.google.com/drive/folders/1oV7iue2UiRQdhmX7YDN4JxpLlqafJ24h?usp=drive_link",
+      "Mathematics": "https://drive.google.com/drive/folders/1CEHM62tHHainhe75B4v2rtpZi41c-GDM?usp=drive_link",
+      "SST": "https://drive.google.com/drive/folders/15CC7CXs9psjPybgUWssQaAz5nmPktNoc?usp=drive_link"
+    }
+  },
+  "Class 10": {
+    "Objective (MCQ)": {
+      "Mathematics": "https://drive.google.com/drive/folders/1sRhBe5ZuHXxsk0MjmZFTUjO-XO9_-7tH?usp=drive_link",
+      "Science": "https://drive.google.com/drive/folders/13DD7yIaN5CA_WU2dzfIjU2ZZHriRpkKo?usp=drive_link",
+      "SST": "https://drive.google.com/drive/folders/1rdDzB78EdOhWbQR1KkkrmO5NgS07FfJV?usp=drive_link"
+    },
+    "Theory": {
+      "Mathematics": "https://drive.google.com/drive/folders/1ld0js-1cr4M-POVFsre8tym7szloZW_w?usp=drive_link",
+      "Science": "https://drive.google.com/drive/folders/1JdCH2v_WKGzs2QfKwiUFk3VYa_OiFR5x?usp=drive_link",
+      "SST": "https://drive.google.com/drive/folders/12ftZOiScYT9Vii6WffEKiTV4JsaoILN1?usp=drive_link",
+      "English": "https://drive.google.com/drive/folders/1oRGhbpvn78jlHqlVANoyCTNukPseHvRo?usp=drive_link",
+      "Hindi": "https://drive.google.com/drive/folders/1Omd5C8LEQW6RY6UBF3_QSGhsy680FVPA?usp=drive_link"
+    }
+  },
+  "Class 11": {
+    "Objective (MCQ)": {
+      "Mathematics": "https://drive.google.com/drive/folders/1xNjn_-ueJ9hOCrY3e1_cL9yCL0IRHMLW?usp=link",
+      "Physics": "https://drive.google.com/drive/folders/1ehXEyORhssF5BNYPGXZv6X0z7SjTnGps?usp=link",
+      "Chemistry": "https://drive.google.com/drive/folders/14Lb4880yTokv9VdFWX4VGpgq_luXXwA8?usp=link",
+      "Biology": "https://drive.google.com/drive/folders/1qXBvFZcO9OavdFiBgyUnx96QmjzoYhBX?usp=link"
+    },
+    "Theory": {
+      "Mathematics": "https://drive.google.com/drive/folders/1sGlEzYO31CF8ldlg54iW6hHFVkkZ4sPD?usp=link",
+      "Physics": "https://drive.google.com/drive/folders/1N69Q4mAk0x5pBkGLhfX6dqrxo1VQRxrT?usp=drive_link",
+      "Chemistry": "https://drive.google.com/drive/folders/1kma-jL3MIyuPXIPwovUmxLxQFx8_u3Hp?usp=link",
+      "Biology": "https://drive.google.com/drive/folders/1LFHnW3Q9Fun0pUomg9L1m-Fpqz8fUvhC?usp=drive_link"
+    }
+  },
+  "Class 12": {
+    "Objective (MCQ)": {
+      "Mathematics": "https://drive.google.com/drive/folders/1oSzJOX8OBTITbEwVmyQjGMIccmz3sGOu?usp=link",
+      "Physics": "https://drive.google.com/drive/folders/1suqcJxXJokYsgydYbtZLcdGXPkVaW4Pu?usp=link",
+      "Chemistry": "https://drive.google.com/drive/folders/1wY4jGGD1zgLi62_9rvRaTYnJaU64tgo2?usp=link",
+      "Biology": "https://drive.google.com/drive/folders/1gqXmX4KR48IrJOQVAvC6TqT6B5IjZOBG?usp=link"
+    },
+    "Theory": {
+      "Mathematics": "https://drive.google.com/drive/folders/1oQuxl43ZS7uS0ivCElpJnJpcBIao1qLb?usp=link",
+      "Physics": "https://drive.google.com/drive/folders/1soQARxcDVZBkSGNXinxCfXk7iG-g4yfU?usp=link",
+      "Chemistry": "https://drive.google.com/drive/folders/1uucKM4xaQqyF9Jr__EeukuaV4xw_l8G1?usp=link",
+      "Biology": "https://drive.google.com/drive/folders/1dZOBz8xq4pc9Z6tjZFEXXQngy7zzqpwD?usp=drive_link"
+    }
+  }
+};
+const CLASS_ORDER_JAC = ["Class 9","Class 10","Class 11","Class 12"];
+const SECTION_ORDER_JAC = {
+  "Class 9": ["Theory","Objective (MCQ)"],
+  "Class 10": ["Theory","Objective (MCQ)"],
+  "Class 11": ["Theory","Objective (MCQ)"],
+  "Class 12": ["Theory","Objective (MCQ)"]
+};
+
 const BOARDS = {
-  bihar: { label: "Bihar Board", tag: "Bihar Board · Notes, MCQs & PYQs", data: DATA_BIHAR, classOrder: CLASS_ORDER_BIHAR, sectionOrder: SECTION_ORDER_BIHAR },
-  up:    { label: "UP Board",    tag: "UP Board · Notes & MCQs",          data: DATA_UP,    classOrder: CLASS_ORDER_UP,    sectionOrder: SECTION_ORDER_UP }
+  bihar: { code: "BSEB",  label: "Bihar Board", tag: "Bihar Board (BSEB) · Notes, MCQs & PYQs", data: DATA_BIHAR, classOrder: CLASS_ORDER_BIHAR, sectionOrder: SECTION_ORDER_BIHAR },
+  up:    { code: "UPMSP", label: "UP Board",    tag: "UP Board (UPMSP) · Notes & MCQs",         data: DATA_UP,    classOrder: CLASS_ORDER_UP,    sectionOrder: SECTION_ORDER_UP },
+  jac:   { code: "JAC",   label: "JAC Board",   tag: "Jharkhand Board (JAC) · Notes & MCQs",    data: DATA_JAC,   classOrder: CLASS_ORDER_JAC,   sectionOrder: SECTION_ORDER_JAC }
 };
 
 let activeBoard = "bihar";
@@ -674,7 +741,8 @@ function ordinal(cls){
     return `Class ${n}th Arts`;
   }
   const n = cls.replace("Class ", "").trim();
-  return `Class ${n}th`;
+  const padded = n === "9" ? "09" : n;
+  return `Class ${padded}th`;
 }
 function keyFor(board, cls, sec, subj){ return board + "|" + cls + "|" + sec + "|" + subj; }
 
@@ -684,16 +752,17 @@ const LABEL_OVERRIDES = {
   "Update|Update|__ALL__": "Update"
 };
 
-function labelFor(cls, sec, subj){
+function labelFor(cls, sec, subj, boardKey = activeBoard){
+  const boardCode = (BOARDS[boardKey] && BOARDS[boardKey].code) ? BOARDS[boardKey].code : "";
   const override = LABEL_OVERRIDES[cls + "|" + sec + "|" + subj];
-  if(override) return override;
+  if(override) return boardCode ? `${override} ${boardCode}` : override;
 
   const secShort = sec.toLowerCase().includes("mcq") || sec.toLowerCase().includes("objective") ? "MCQ" : (sec === "Videos" ? "Video" : "Theory");
   const clsLabel = ordinal(cls);
-  if(subj === "__ALL__"){
-    return `${clsLabel} All Subjects ${secShort}`;
-  }
-  return `${clsLabel} ${subj} ${secShort}`;
+  const base = subj === "__ALL__"
+    ? `${clsLabel} All Subjects ${secShort}`
+    : `${clsLabel} ${subj} ${secShort}`;
+  return boardCode ? `${base} ${boardCode}` : base;
 }
 
 function renderClassRow(){
@@ -893,6 +962,7 @@ const BULK_SELECT_CLASSES = ["Class 9","Class 10","Class 11","Class 12"];
 document.getElementById('selectAllBtn').onclick = () => {
   const board = BOARDS[activeBoard];
   let added = 0;
+  let usedAllPacks = false;
   BULK_SELECT_CLASSES.forEach(cls => {
     const classData = board.data[cls];
     if(!classData) return;
@@ -900,18 +970,30 @@ document.getElementById('selectAllBtn').onclick = () => {
     sections.forEach(sec => {
       const subjects = classData[sec];
       if(!subjects) return;
-      const url = subjects["__ALL__"];
-      if(!url || url.trim() === '') return;
-      const k = keyFor(activeBoard, cls, sec, "__ALL__");
-      if(!selected.has(k)){
-        selected.set(k, { label: labelFor(cls, sec, "__ALL__"), url });
-        added++;
+      const allUrl = subjects["__ALL__"];
+      if(allUrl && allUrl.trim() !== ''){
+        usedAllPacks = true;
+        const k = keyFor(activeBoard, cls, sec, "__ALL__");
+        if(!selected.has(k)){
+          selected.set(k, { label: labelFor(cls, sec, "__ALL__", activeBoard), url: allUrl });
+          added++;
+        }
+      } else {
+        Object.keys(subjects).forEach(subj => {
+          const url = subjects[subj];
+          if(!url || url.trim() === '') return;
+          const k = keyFor(activeBoard, cls, sec, subj);
+          if(!selected.has(k)){
+            selected.set(k, { label: labelFor(cls, sec, subj, activeBoard), url });
+            added++;
+          }
+        });
       }
     });
   });
   renderContent();
   renderSelectBar();
-  showToast(added > 0 ? `Selected ${added} All-Subjects packs ✓` : 'Already selected!');
+  showToast(added > 0 ? `Selected ${added} ${usedAllPacks ? 'All-Subjects packs' : 'subject links'} ✓` : 'Already selected!');
 };
 
 document.querySelectorAll('#boardSwitch .bs-opt').forEach(btn => {
