@@ -72,11 +72,17 @@ main.done #hi{position:relative}
 #pop{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#3a0a1a66}
 #pop div{position:relative;width:min(300px,86vw);padding:36px 22px 28px;border-radius:20px;background:#fbe1e7;text-align:center;font-weight:600;color:var(--wine)}
 #pop button{position:absolute;right:10px;top:6px;border:0;background:none;font-size:1.3rem;color:var(--wine);cursor:pointer}
+.close-btn{position:fixed;top:max(14px,env(safe-area-inset-top,14px));right:max(14px,env(safe-area-inset-right,14px));z-index:20;width:42px;height:42px;border-radius:999px;display:grid;place-items:center;text-decoration:none;background:#f8ccd5cc;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--wine);border:1px solid #ffffffaa;font-size:1.5rem;font-weight:500;line-height:1;box-shadow:0 8px 22px #4a0a1f33;transition:transform .15s,background .15s,color .15s}
+.close-btn:hover{transform:scale(1.07);background:var(--wine);color:#fff}
+.back-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;padding:8px 16px;border-radius:999px;text-decoration:none;font:500 .78rem Poppins,system-ui,sans-serif;color:var(--wine);background:#ffffff73;border:1px solid #ffffffcc;transition:background .15s,color .15s}
+.back-link:hover{background:var(--wine);color:#fff}
+.close-btn:focus-visible,.back-link:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 #msgs article>div{overflow:hidden;max-height:3000px;transition:max-height .45s ease,opacity .35s,visibility .45s}
 #msgs article>div[hidden]{display:block;max-height:0;opacity:0;visibility:hidden}
 </style>
 </head>
 <body>
+<a class="close-btn" href="../" aria-label="Close and back to portfolio" title="Back to Portfolio">&times;</a>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <main>
 <div class="logo" role="img" aria-label="Rose" style="font-size:1.6rem">🌹</div>
@@ -88,6 +94,7 @@ main.done #hi{position:relative}
 <button id="go">Sign in</button>
 <p id="msg" role="status"></p>
 </form>
+<div style="text-align:center"><a class="back-link" href="../">&larr; Back to Portfolio</a></div>
 <section id="hi" hidden><div class="av"></div><h1>Hye Dear</h1><p style="font-size:.95rem">Please don’t complain. After your reply, I’ll quit the library forever.</p><div><button onclick="document.getElementById('msgs').hidden=false;this.hidden=true">Open message</button></div>
 <div id="msgs" hidden>
 <article><button class="box" onclick="pop(this)">Message 1 ▾</button><div hidden><p style="white-space:pre-line">Without your permission, I can’t say anything more, so <em>please complaint mat karna</em>. Aap bas reply kar dena, haan ya na mein. Please, na bol dena.
@@ -132,7 +139,7 @@ Please, <em>26-12-2026 ki raat tak</em> reply kar dijiyega.
 If I don’t get ur reply, means ur reply was <em>no</em>.
 27 ko mera <em>birthday</em> hai. Uske baad main finally social media quit karke apni <em>new journey</em> start karunga.
 Please complaint mat karna. Aap bas <em>“na”</em> bol dijiyega. Main aapke decision ki poori respect karunga.</p></div></article>
-</div></section>
+</div><a class="back-link" href="../">&larr; Back to Portfolio</a></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
