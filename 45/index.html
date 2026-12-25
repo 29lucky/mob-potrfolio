@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rose glass login</title>
+<meta name="claude:search" content="An animated glassmorphism sign-in screen in rose and burgundy with floating 3D spheres. Type an email and password, watch the strength bars fill, and press the round button to see loading and success states. A front-end demo only.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#8f1d40;--rose:#c4667c;--blush:#f1c3cd;--ink:#2a1018;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;overflow-x:hidden;
+background:linear-gradient(90deg,#a9485f,#e3a3b0 12%,#b5566d 27%,#e9b4bf 50%,#b05068 73%,#e7adba 90%,#a9485f) #b5566d}
+.orb{position:fixed;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffe9ed,#e58da0 40%,#a53354 80%);box-shadow:0 30px 40px #5a102540;animation:float 7s ease-in-out infinite alternate;transition:translate .4s ease-out}
+.a{width:110px;height:110px;left:17%;top:12%}
+.b{width:54px;height:54px;right:20%;top:10%;animation-delay:-3s}
+.c{width:150px;height:150px;right:11%;bottom:12%;animation-delay:-5s;background:radial-gradient(circle at 32% 28%,#fff,#f4c5ce 45%,#c4667c 85%)}
+@keyframes float{to{transform:translateY(-28px)}}
+main{position:relative;width:min(380px,92vw);margin:24px 0;padding:32px 30px;border-radius:26px;background:#f8ccd599;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #ffffff80;box-shadow:0 30px 70px #4a0a1f55}
+.logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:600;background:linear-gradient(135deg,#ad2a52,#6d102d);box-shadow:0 8px 16px #6d102d55}
+h1{font-size:1.75rem;font-weight:600;letter-spacing:-.02em;margin-top:24px}
+p{font-size:.8rem;color:#70404d;margin-bottom:22px}
+.field{position:relative;display:block;background:#ffffff66;border:1px solid #ffffffaa;border-radius:14px;padding:8px 14px;margin-bottom:12px;transition:.2s}
+.field:focus-within{background:#ffffffb3;box-shadow:0 0 0 3px #8f1d4040}
+.field span{display:block;font-size:.65rem;font-weight:500;color:var(--wine)}
+input{width:100%;border:0;background:none;outline:0;font:500 .88rem Poppins,system-ui,sans-serif;color:var(--ink)}
+#pw{padding-right:40px}
+#eye{position:absolute;right:10px;top:14px;border:0;background:none;color:#70404d;cursor:pointer;padding:4px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.bars i{height:4px;border-radius:4px;background:#ffffff80;transition:background .3s}
+.bars i.on{background:var(--wine)}
+#go{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;margin:20px auto;border:0;cursor:pointer;color:#fff;font-size:1.3rem;background:linear-gradient(135deg,#ad2a52,#6d102d);box-shadow:0 10px 22px #6d102d66;transition:transform .15s}
+#go:hover{transform:scale(1.07)}#go:active{transform:scale(.94)}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid #ffffff55;border-top-color:#fff;animation:s .7s linear infinite}
+@keyframes s{to{rotate:360deg}}
+#msg{text-align:center;margin:-10px 0 12px;min-height:1.2em;color:var(--wine)}
+.or{display:flex;align-items:center;gap:10px;font-size:.68rem;color:#70404d;margin-bottom:14px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#8f1d4033}
+.alt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.alt button{font:500 .74rem Poppins,system-ui,sans-serif;color:var(--ink);padding:11px 0;border-radius:13px;border:1px solid #ffffffaa;background:#ffffff59;cursor:pointer}
+.alt button:hover{background:#ffffffa6}
+button:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+@media(max-width:600px){.a{left:2%;top:2%;width:80px;height:80px}.c{right:-30px;bottom:2%}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}}
+#go{width:100%;height:48px;border-radius:14px;font-size:.88rem;font-family:inherit;font-weight:500;margin:18px auto;transition:width .35s cubic-bezier(.65,0,.35,1),height .35s,border-radius .35s,background-color .25s,transform .15s}
+#go:hover{transform:translateY(-1px)}
+#go.round{width:48px;border-radius:50%}
+#go.ok{background:#279a5b;font-size:1.3rem}
+.field span{position:absolute;left:14px;top:17px;font-size:.82rem;color:#70404d;pointer-events:none;transition:.2s}
+.field input{padding-top:14px}
+.field input::placeholder{color:transparent}
+.field:focus-within span,.field:has(input:not(:placeholder-shown)) span{top:7px;font-size:.65rem;color:var(--wine)}
+main{transition:transform .3s cubic-bezier(.45,0,.55,1)}
+main.flip{transform:perspective(900px) rotateY(90deg)}
+#hi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#hi[hidden]{display:none}
+main.done>:not(#hi){visibility:hidden}
+.av{position:relative;width:84px;height:84px;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#eec3a8,#b9785f)}
+.av:after{content:"✓";position:absolute;right:-6px;bottom:0;width:26px;height:26px;border-radius:50%;background:#279a5b;color:#fff;font-size:.8rem;display:grid;place-items:center;border:2px solid #fff}
+#hi h1{margin:18px 0 4px}
+#hi div button{font:500 .74rem Poppins,system-ui,sans-serif;color:var(--ink);padding:9px 14px;margin:0 3px;border-radius:11px;border:1px solid #fff;background:#ffffff73;cursor:pointer}
+#out{margin-top:28px;border:0;background:none;color:var(--wine);text-decoration:underline;cursor:pointer}
+.bit{position:absolute;left:50%;top:36%;width:6px;height:11px;border-radius:2px;pointer-events:none}
+#msgs{width:100%}#msgs[hidden]{display:none}
+#msgs article{margin-top:10px;padding:11px 13px;border-radius:14px;background:#ffffff80;border:1px solid #fff;text-align:left;font-size:.8rem;line-height:1.55}
+#msgs b,#msgs em{font-style:normal;font-weight:600;color:var(--wine)}
+main.done>:not(#hi){display:none}
+main.done #hi{position:relative}
+#msgs .box{display:block;width:100%;margin:0;padding:2px;border:0;background:none;font-size:.85rem;font-weight:600;color:var(--wine)}
+#msgs p{margin:9px 0 0;color:var(--ink);font-size:.8rem}
+#pop{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#3a0a1a66}
+#pop div{position:relative;width:min(300px,86vw);padding:36px 22px 28px;border-radius:20px;background:#fbe1e7;text-align:center;font-weight:600;color:var(--wine)}
+#pop button{position:absolute;right:10px;top:6px;border:0;background:none;font-size:1.3rem;color:var(--wine);cursor:pointer}
+#msgs article>div{overflow:hidden;max-height:3000px;transition:max-height .45s ease,opacity .35s,visibility .45s}
+#msgs article>div[hidden]{display:block;max-height:0;opacity:0;visibility:hidden}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<main>
+<div class="logo" role="img" aria-label="Rose" style="font-size:1.6rem">🌹</div>
+<h1 style="margin-bottom:22px">Welcome back</h1>
+<form id="f" novalidate>
+<div class="field"><label for="pw"><span>Password</span></label><input id="pw" type="password" placeholder=" " autocomplete="current-password">
+<button type="button" id="eye" aria-label="Show password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div aria-hidden="true" style="height:5px;border-radius:5px;background:#ffffff80;overflow:hidden"><div id="line" style="height:100%;width:100%;border-radius:5px;background:linear-gradient(90deg,#6fd49a,#279a5b);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.25,.8,.25,1);will-change:transform"></div></div>
+<button id="go">Sign in</button>
+<p id="msg" role="status"></p>
+</form>
+<section id="hi" hidden><div class="av"></div><h1>Hye Dear</h1><p style="font-size:.95rem">Please don’t complain. After your reply, I’ll quit the library forever.</p><div><button onclick="document.getElementById('msgs').hidden=false;this.hidden=true">Open message</button></div>
+<div id="msgs" hidden>
+<article><button class="box" onclick="pop(this)">Message 1 ▾</button><div hidden><p style="white-space:pre-line">Without your permission, I can’t say anything more, so <em>please complaint mat karna</em>. Aap bas reply kar dena, haan ya na mein. Please, na bol dena.
+
+Last time maine aapko <em>Wednesday, 9 July 2025</em> ko second time approach kiya tha, not propose.
+
+Aap bas uska reply kar do please. Just haan ya na mein, please.
+
+Trust me, <em>I’ve quit LIB forever</em>. after ur reply
+
+Agar aap apni ID se message nahi kar sakte, toh please meri ID se bas <em>“na”</em> bol dijiyega. Mujhe “haan” ki expectation nahi hai. Bas ek baar reply kar dijiyega, please.
+
+insta id
+<em>hyerishe</em>
+<em>hyeluckye</em>
+
+and if u open insta i dont know anyone in folling list
+
+Mujhe nahi pata kyun, but jab bhi main LIB join karta hoon, main padhai nahi kar pata, par paise kama leta hoon.
+
+I respect your “no,” but please ek baar reply kar dijiyega.
+
+Aur lastly, please complaint mat karna, kyunki mere do dreams hain:
+
+<em>1. LIB se apni first car kharidna.
+2. Ek government job paana.</em>
+
+Today I’m approaching you again. Jab main apni dream income achieve kar lunga—<em>₹12,000 a day</em> income ya kisi ek din <em>₹1.20 lakh</em> ki sales—tab main aapko propose karunga. Ya phir jab mujhe <em>government job</em> mil jayegi, tab propose karunga.
+
+Last time maine promise kiya tha ki main 4 saal wait karunga. Ab mere paas 2 saal hain. Agar in 2 saalon mein main apna dream achieve nahi kar paya, toh ye meri hi galti hogi.
+
+Aur lastly, agar aap apni Instagram ID share nahi karna chahti hain, toh koi baat nahi. Main aapki <em>privacy aur decision</em> ki poori respect karta hoon. Aaj main bas aapko approach kar raha hoon, propose nahi.
+
+aap mere id se msg kar dena
+
+Agar aap comfortable hon, toh please ek baar reply kar dijiyega. Aur agar aapka answer <em>“no”</em> hai, toh main uski bhi respect karunga.</p></div></article>
+<article><button class="box" onclick="pop(this)">Message 2 ▾</button><div hidden><p>Today I’m <em>approaching</em> you again. Jab main apni dream income achieve kar lunga, <em>₹12,000 a day</em> income ya kisi ek din <em>₹1.20 lakh</em> ki sales, tab main aapko propose karunga. Ya phir jab mujhe <em>government job</em> mil jayegi, tab propose karunga.</p><p>Last time maine promise kiya tha ki main <em>4 saal</em> wait karunga. Ab mere paas <em>2 saal</em> hain. Agar in 2 saalon mein main apna dream achieve nahi kar paya, toh ye meri hi galti hogi.</p><p>Aur lastly, agar aap apni Instagram ID share nahi karna chahti hain, toh koi baat nahi. Main aapki <em>privacy aur decision</em> ki poori respect karta hoon. Aaj main bas aapko <em>approach</em> kar raha hoon, propose nahi.</p><p>Aap mere ID se msg kar dena, plz.</p><p>Agar aap comfortable hon, toh please ek baar reply kar dijiyega. Aur agar aapka answer <em>“no”</em> hai, toh main uski bhi respect karunga.</p></div></article>
+<article><button class="box" onclick="pop(this)">Summary ▾</button><div hidden><p><em>Haan ya na</em>, bas ek reply. Please complaint mat karna.</p><p>Reply on my own Insta ID. (Following list mein main kisi ko nahi jaanta.)</p><p>First ID: <em>hyerishe</em><br>Second ID: <em>hyeluckye</em></p></div></article>
+<article><button class="box" onclick="pop(this)">Final message ▾</button><div hidden><p style="white-space:pre-line">I don’t use Instagram, but maine 2025 mein <em>sirf aapke liye</em> Instagram join kiya tha.
+Ab mera <em>2027 ka plan</em> hai, bina kisi distraction ke. Jab tak mujhe <em>government job</em> nahi milti ya mere bank account mein <em>₹10–15 lakh</em> nahi hote, tab tak main social media quit kar dunga.
+Please, <em>26-12-2026 ki raat tak</em> reply kar dijiyega.
+If I don’t get ur reply, means ur reply was <em>no</em>.
+27 ko mera <em>birthday</em> hai. Uske baad main finally social media quit karke apni <em>new journey</em> start karunga.
+Please complaint mat karna. Aap bas <em>“na”</em> bol dijiyega. Main aapke decision ki poori respect karunga.</p></div></article>
+</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('pw').oninput=()=>{$('line').style.transform=`scaleX(${Math.min($('pw').value.length/5,1)})`};
+$('eye').onclick=()=>{const show=$('pw').type==='password';$('pw').type=show?'text':'password';$('eye').setAttribute('aria-label',show?'Hide password':'Show password')};
+let busy=false;
+$('f').onsubmit=e=>{e.preventDefault();if(busy)return;
+if($('pw').value.toLowerCase()!=='hye45'){$('msg').textContent=$('pw').value?'Wrong password. Try again.':'Enter your password.';return}
+busy=true;$('msg').textContent='';const g=$('go');g.classList.add('round');g.innerHTML='<span class="spin"></span>';
+setTimeout(()=>{g.classList.add('ok');g.textContent='✓';
+setTimeout(()=>flip(true),450)},700)};
+const card=document.querySelector('main');
+function flip(done){card.classList.add('flip');setTimeout(()=>{card.classList.toggle('done',done);$('hi').hidden=!done;
+if(!done){$('f').reset();$('pw').type='password';document.querySelectorAll('.bars i').forEach(b=>b.classList.remove('on'));$('go').className='';$('go').textContent='Sign in';busy=false}
+card.classList.remove('flip');if(done)setTimeout(confetti,150)},300)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+for(let i=0;i<60;i++){const c=document.createElement('i');c.className='bit';c.style.background=['#8f1d40','#d8748b','#fff','#4f0c22'][i%4];$('hi').append(c);
+const t=Math.random()*6.28,d=60+Math.random()*120,x=Math.cos(t)*d,y=Math.sin(t)*d;
+c.animate([{transform:'none',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${t*90}deg)`,opacity:1,offset:.6},{transform:`translate(${x}px,${y+90}px) rotate(${t*150}deg)`,opacity:0}],{duration:1600,easing:'ease-out',fill:'forwards'}).onfinish=()=>c.remove()}}
+document.querySelectorAll('.alt button').forEach(b=>b.onclick=()=>$('msg').textContent=b.textContent+' sign-in isn’t connected in this demo.');
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+document.querySelectorAll('.orb').forEach((o,i)=>o.style.translate=`${x*(i+1)*18}px ${y*(i+1)*18}px`)});
+function pop(btn){const body=btn.nextElementSibling;if(!body.hidden){body.hidden=true;return}
+if(document.getElementById('pop'))return;
+document.querySelectorAll('#msgs article>div').forEach(d=>d.hidden=true);
+const o=document.createElement('section');o.id='pop';o.innerHTML='<div role="dialog" aria-modal="true"><button aria-label="Close">✕</button>Plz complaint mat karna</div>';document.body.append(o);
+const close=()=>{if(!o.isConnected)return;clearTimeout(t);o.remove();body.hidden=false};
+const t=setTimeout(close,2000);o.querySelector('button').onclick=close;o.querySelector('button').focus()}
+</script>
+</body>
+</html>
