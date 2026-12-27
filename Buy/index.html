@@ -1,340 +1,598 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buy Bihar Board Notes (BSEB) — Luckye</title>
-<meta name="description" content="Download Bihar Board (BSEB) Class 9th, 10th, 11th, 12th &amp; Arts Theory and Objective (MCQ) Notes.">
-<style>
-  :root{
-    --ink:#1b1d23;
-    --paper:#f6f3ec;
-    --paper-2:#ffffff;
-    --rule:#dcd6c6;
-    --saffron:#d9722c;
-    --saffron-dk:#ff00ff;
-    --green:#2f6b4f;
-    --green-dk:#010e08;
-    --muted:#73706a;
-    --shadow: 0 1px 0 rgba(0,0,0,0.04), 0 6px 16px rgba(27,29,35,0.06);
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family: "Iowan Old Style","Georgia","Noto Serif",serif;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom: 56px;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Bihar Board Notes (BSEB) — Luckye</title>
+  <meta name="description"
+    content="Download Bihar Board (BSEB) Class 9th, 10th, 11th, 12th &amp; Arts Theory and Objective (MCQ) Notes.">
+  <style>
+    :root {
+      --ink: #1b1d23;
+      --paper: #f6f3ec;
+      --paper-2: #ffffff;
+      --rule: #dcd6c6;
+      --saffron: #d9722c;
+      --saffron-dk: #ff00ff;
+      --green: #2f6b4f;
+      --green-dk: #010e08;
+      --muted: #73706a;
+      --shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 16px rgba(27, 29, 35, 0.06);
+    }
 
-  /* ============== TOPBAR ============== */
-  .topbar{
-    position:sticky; top:0; z-index:40;
-    background:linear-gradient(180deg, rgba(255, 179, 0, 0.97), rgba(255, 179, 0, 0.9));
-    backdrop-filter: blur(6px);
-    border-bottom:1px solid var(--rule);
-    padding: 14px 18px 12px;
-  }
-  .brand{
-    display:flex; align-items:center; gap:10px; max-width:880px; margin:0 auto; flex-wrap:wrap;
-  }
-  .brand-home{
-    display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink);
-  }
-  .brand-logo{
-    width:34px; height:34px; border-radius:8px; object-fit:cover;
-    border:1.5px solid rgba(1,14,8,0.28); display:block;
-  }
-  .brand .mark{
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-weight:800; font-size:12px; letter-spacing:0.12em;
-    color:var(--paper-2); background:var(--green-dk);
-    padding:4px 8px; border-radius:4px;
-  }
-  .brand h1{
-    font-size:19px; margin:0; font-weight:700; letter-spacing:0.01em;
-  }
-  .back-btn{
-    margin-left:auto;
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:12.5px; font-weight:700;
-    color:var(--green-dk);
-    background:rgba(255,255,255,0.65);
-    border:1.5px solid rgba(1,14,8,0.25);
-    padding:6px 12px; border-radius:999px;
-    text-decoration:none;
-    transition:all .15s ease;
-  }
-  .back-btn:hover{ background:var(--green-dk); color:#fff; border-color:var(--green-dk); }
-  .brand .tag{
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:12px; color:#3f3b32;
-    width:100%;
-    font-weight:600;
-  }
+    * {
+      box-sizing: border-box;
+    }
 
-  .wrap{ max-width:880px; margin:0 auto; padding:20px 16px 0; }
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
 
-  /* ============== MASTER BUNDLE HERO ============== */
-  .bundle-hero{
-    background: linear-gradient(135deg, #0b2619 0%, #1d4d36 60%, #2f6b4f 100%);
-    color:#fff;
-    border-radius:16px;
-    padding:20px 20px;
-    margin-bottom:20px;
-    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
-    box-shadow:0 12px 28px rgba(1,14,8,0.18);
-  }
-  .bundle-badge{
-    display:inline-block;
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:10.5px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase;
-    background:#ffb300; color:#1b1d23;
-    padding:3px 9px; border-radius:999px; margin-bottom:8px;
-  }
-  .bundle-hero h2{
-    margin:0 0 4px; font-size:21px; line-height:1.25;
-  }
-  .bundle-hero p{
-    margin:0; font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:13px; color:rgba(255,255,255,0.85);
-  }
-  .bundle-price-row{
-    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
-    margin-top:10px; font-family:"Helvetica Neue",Arial,sans-serif;
-  }
-  .bundle-now{
-    font-size:26px; font-weight:900; color:#ffb300; line-height:1;
-  }
-  .bundle-was{
-    font-size:14px; color:rgba(255,255,255,0.62); text-decoration:line-through;
-  }
-  .bundle-save-pill{
-    font-size:11.5px; font-weight:800;
-    background:rgba(34,197,94,0.22); color:#bbf7d0;
-    border:1px solid rgba(134,239,172,0.45);
-    padding:3px 9px; border-radius:999px;
-  }
-  .bundle-cta{
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:14px; font-weight:800;
-    background:#ffb300; color:#1b1d23;
-    text-decoration:none;
-    padding:12px 22px; border-radius:999px;
-    white-space:nowrap;
-    box-shadow:0 6px 16px rgba(0,0,0,0.22);
-    transition:transform .15s ease, background .15s ease;
-  }
-  .bundle-cta:hover{ transform:translateY(-1px); background:#ffc733; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Georgia", "Noto Serif", serif;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 56px;
+    }
 
-  /* ============== SAVINGS COMPARISON ============== */
-  .savings-box{
-    background:var(--paper-2);
-    border:1px solid var(--rule);
-    border-radius:16px;
-    padding:16px;
-    margin-bottom:20px;
-    box-shadow:var(--shadow);
-  }
-  .savings-head{
-    display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap;
-    margin-bottom:12px;
-  }
-  .savings-head h3{
-    margin:0; font-size:17px; color:var(--ink);
-  }
-  .savings-head span{
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:11.5px; font-weight:600; color:var(--muted);
-  }
-  .savings-grid{
-    display:grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap:10px;
-  }
-  .save-card{
-    display:flex; flex-direction:column; gap:5px;
-    padding:12px 13px;
-    border-radius:12px;
-    border:1px solid var(--rule);
-    background:var(--paper);
-    text-decoration:none;
-    color:var(--ink);
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    transition:transform .15s ease, border-color .15s ease;
-  }
-  .save-card:hover{ transform:translateY(-2px); border-color:var(--saffron); }
-  .save-card.mega{
-    background:linear-gradient(135deg, #fff8ec, #ffefd1);
-    border:1.5px solid var(--saffron);
-  }
-  .save-title{ font-size:13px; font-weight:800; color:var(--ink); }
-  .save-sub{ font-size:11px; color:var(--muted); line-height:1.35; }
-  .save-prices{ display:flex; align-items:baseline; gap:7px; margin-top:4px; }
-  .save-now{ font-size:17px; font-weight:900; color:var(--green-dk); }
-  .save-was{ font-size:12px; color:var(--muted); text-decoration:line-through; }
-  .save-badge{
-    display:inline-block; align-self:flex-start;
-    margin-top:2px;
-    font-size:10.5px; font-weight:800;
-    padding:2px 8px; border-radius:999px;
-    background:#dcfce7; color:#166534;
-  }
-  .save-card.mega .save-badge{
-    background:#fee2e2; color:#991b1b;
-  }
-  .price-line{
-    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
-    margin-top:4px;
-    font-family:"Helvetica Neue",Arial,sans-serif;
-  }
-  .price-now{ font-size:12.5px; font-weight:800; color:var(--green-dk); }
-  .price-was{ font-size:11px; color:var(--muted); text-decoration:line-through; }
-  .price-off{
-    font-size:10px; font-weight:800;
-    background:#dcfce7; color:#166534;
-    padding:1px 6px; border-radius:999px;
-  }
+    /* ============== TOPBAR ============== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(255, 179, 0, 0.97), rgba(255, 179, 0, 0.9));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 18px 12px;
+    }
 
-  /* ============== CLASS TABS ============== */
-  .classrow{
-    display:flex; gap:8px; overflow-x:auto; padding:4px 2px 14px;
-    -ms-overflow-style:none; scrollbar-width:none;
-  }
-  .classrow::-webkit-scrollbar{display:none;}
-  .classbtn{
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    flex:0 0 auto;
-    border:1.5px solid var(--rule);
-    background:var(--paper-2);
-    color:var(--ink);
-    padding:10px 18px;
-    border-radius:999px;
-    font-size:14.5px; font-weight:700;
-    cursor:pointer;
-    transition: all .15s ease;
-  }
-  .classbtn:hover{ border-color:var(--saffron); }
-  .classbtn.active{
-    background:var(--green-dk); border-color:var(--green-dk); color:#fff;
-  }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 880px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
 
-  .section-block{ margin-bottom:26px; }
-  .section-head{
-    display:flex; align-items:center; gap:10px;
-    margin: 18px 0 10px;
-  }
-  .section-head .eyebrow{
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:11.5px; font-weight:800; letter-spacing:0.12em;
-    color:var(--saffron); text-transform:uppercase;
-  }
-  .section-head::after{
-    content:""; flex:1; height:1px; background:var(--rule);
-  }
+    .brand-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+    }
 
-  .subject-grid{
-    display:grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
-    gap:11px;
-  }
-  .subject-card{
-    background:var(--paper-2);
-    border:1px solid var(--rule);
-    border-radius:12px;
-    padding:14px 14px 14px 15px;
-    display:flex; align-items:center; gap:12px;
-    box-shadow:var(--shadow);
-  }
-  .subject-card.all-card{
-    background: linear-gradient(135deg, #fff8ec, #fdf1de);
-    border:1.5px solid var(--saffron);
-  }
-  .subject-card.all-card .sname{ color:#9c4308; }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid rgba(1, 14, 8, 0.28);
+      display: block;
+    }
 
-  .subject-info{ flex:1; min-width:0; }
-  .subject-info .sname{
-    font-weight:700; font-size:15.5px; line-height:1.25;
-  }
-  .subject-info .smeta{
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:11.5px; color:var(--muted); margin-top:3px;
-  }
+    .brand .mark {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--paper-2);
+      background: var(--green-dk);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
 
-  .dl-btn{
-    flex:0 0 auto;
-    display:inline-flex; align-items:center; gap:5px;
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:12.5px; font-weight:700;
-    border:1.5px solid var(--green-dk);
-    color:#fff;
-    background:var(--green-dk);
-    padding:8px 13px;
-    border-radius:8px;
-    text-decoration:none;
-    cursor:pointer;
-    transition: all .15s ease;
-    white-space:nowrap;
-  }
-  .dl-btn:hover{ background:var(--green); border-color:var(--green); transform:translateY(-1px); }
-  .subject-card.all-card .dl-btn{
-    background:var(--saffron); border-color:var(--saffron);
-  }
-  .subject-card.all-card .dl-btn:hover{
-    background:#b8581a; border-color:#b8581a;
-  }
+    .brand h1 {
+      font-size: 19px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
 
-  .help-note{
-    margin-top:26px;
-    padding:14px 16px;
-    background:var(--paper-2);
-    border:1px solid var(--rule);
-    border-radius:12px;
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:13px;
-    color:var(--muted);
-    line-height:1.55;
-    text-align:center;
-  }
-  .help-note a{ color:var(--green); font-weight:700; text-decoration:none; }
-  .help-note a:hover{ text-decoration:underline; }
+    .back-btn {
+      margin-left: auto;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-dk);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid rgba(1, 14, 8, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all .15s ease;
+    }
 
-  @media (max-width:480px){
-    .brand h1{ font-size:16.5px; }
-    .subject-grid{ grid-template-columns: 1fr; }
-    .bundle-hero{ padding:16px; }
-    .bundle-hero h2{ font-size:18px; }
-    .bundle-cta{ width:100%; text-align:center; }
-  }
-</style>
+    .back-btn:hover {
+      background: var(--green-dk);
+      color: #fff;
+      border-color: var(--green-dk);
+    }
+
+    .brand .tag {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      color: #3f3b32;
+      width: 100%;
+      font-weight: 600;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+
+    /* ============== MASTER BUNDLE HERO ============== */
+    .bundle-hero {
+      background: linear-gradient(135deg, #0b2619 0%, #1d4d36 60%, #2f6b4f 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 28px rgba(1, 14, 8, 0.18);
+    }
+
+    .bundle-badge {
+      display: inline-block;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: #ffb300;
+      color: #1b1d23;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .bundle-hero h2 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      line-height: 1.25;
+    }
+
+    .bundle-hero p {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .bundle-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .bundle-now {
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffb300;
+      line-height: 1;
+    }
+
+    .bundle-was {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.62);
+      text-decoration: line-through;
+    }
+
+    .bundle-save-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.22);
+      color: #bbf7d0;
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .bundle-cta {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      background: #ffb300;
+      color: #1b1d23;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .bundle-cta:hover {
+      transform: translateY(-1px);
+      background: #ffc733;
+    }
+
+    /* ============== SAVINGS COMPARISON ============== */
+    .savings-box {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .savings-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .savings-head h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .savings-head span {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .savings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .save-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      text-decoration: none;
+      color: var(--ink);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+
+    .save-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--saffron);
+    }
+
+    .save-card.mega {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #fff8ec, #ffefd1);
+      border: 1.5px solid var(--saffron);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .save-card.mega .save-prices {
+      margin-top: 0;
+    }
+
+    .save-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .save-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .save-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .save-now {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--green-dk);
+    }
+
+    .save-was {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .save-badge {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .save-card.mega .save-badge {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .price-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .price-now {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--green-dk);
+    }
+
+    .price-was {
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .price-off {
+      font-size: 10px;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #166534;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* ============== CLASS TABS ============== */
+    .classrow {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .classrow::-webkit-scrollbar {
+      display: none;
+    }
+
+    .classbtn {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      flex: 0 0 auto;
+      border: 1.5px solid var(--rule);
+      background: var(--paper-2);
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .classbtn:hover {
+      border-color: var(--saffron);
+    }
+
+    .classbtn.active {
+      background: var(--green-dk);
+      border-color: var(--green-dk);
+      color: #fff;
+    }
+
+    .section-block {
+      margin-bottom: 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 10px;
+    }
+
+    .section-head .eyebrow {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--saffron);
+      text-transform: uppercase;
+    }
+
+    .section-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 11px;
+    }
+
+    .subject-card {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px 14px 14px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .subject-card.all-card {
+      background: linear-gradient(135deg, #fff8ec, #fdf1de);
+      border: 1.5px solid var(--saffron);
+    }
+
+    .subject-card.all-card .sname {
+      color: #9c4308;
+    }
+
+    .subject-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .subject-info .sname {
+      font-weight: 700;
+      font-size: 15.5px;
+      line-height: 1.25;
+    }
+
+    .subject-info .smeta {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .dl-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1.5px solid var(--green-dk);
+      color: #fff;
+      background: var(--green-dk);
+      padding: 8px 13px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all .15s ease;
+      white-space: nowrap;
+    }
+
+    .dl-btn:hover {
+      background: var(--green);
+      border-color: var(--green);
+      transform: translateY(-1px);
+    }
+
+    .subject-card.all-card .dl-btn {
+      background: var(--saffron);
+      border-color: var(--saffron);
+    }
+
+    .subject-card.all-card .dl-btn:hover {
+      background: #b8581a;
+      border-color: #b8581a;
+    }
+
+    .help-note {
+      margin-top: 26px;
+      padding: 14px 16px;
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .help-note a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .help-note a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width:480px) {
+      .brand h1 {
+        font-size: 16.5px;
+      }
+
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bundle-hero {
+        padding: 16px;
+      }
+
+      .bundle-hero h2 {
+        font-size: 18px;
+      }
+
+      .bundle-cta {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="topbar">
-  <div class="brand">
-    <a class="brand-home" href="../" aria-label="Luckye Portfolio">
-      <img class="brand-logo" src="../assets/logo.jpg" alt="Luckye logo" width="34" height="34">
-      <span class="mark">BSEB</span>
-      <h1>Bihar Board Notes</h1>
-    </a>
-    <a class="back-btn" href="../">&larr; Portfolio</a>
-    <span class="tag">Bihar Board (BSEB) &middot; Theory &amp; Objective (MCQ) &middot; Instant Download after Payment</span>
-  </div>
-</div>
-
-<div class="wrap">
-  <div class="bundle-hero">
-    <div>
-      <span class="bundle-badge">Mega Combo &middot; 68.33% OFF &#128293;</span>
-      <h2>Class 09th&ndash;12th &mdash; All Subjects Mega Combo</h2>
-      <p>19 Subjects &middot; Complete Bihar Board (BSEB) Theory + Objective (MCQ) pack.</p>
-      <div class="bundle-price-row">
-        <span class="bundle-now">&#8377;1,799</span>
-        <span class="bundle-was">&#8377;5,681</span>
-        <span class="bundle-save-pill">You Save &#8377;3,882 (68.33% OFF)</span>
-      </div>
+  <div class="topbar">
+    <div class="brand">
+      <a class="brand-home" href="../" aria-label="Luckye Portfolio">
+        <img class="brand-logo" src="../assets/logo.jpg" alt="Luckye logo" width="34" height="34">
+        <span class="mark">BSEB</span>
+        <h1>Bihar Board Notes</h1>
+      </a>
+      <a class="back-btn" href="../">&larr; Portfolio</a>
+      <span class="tag">Bihar Board (BSEB) &middot; Theory &amp; Objective (MCQ) &middot; Instant Download after
+        Payment</span>
     </div>
-    <a class="bundle-cta" href="https://superprofile.bio/vp/class-09th-to-12th-all-subject-" target="_blank" rel="noopener">&#11015; Get Mega Combo</a>
   </div>
+
+  <div class="wrap">
+    <div class="bundle-hero">
+      <div>
+        <span class="bundle-badge">Mega Combo &middot; 68.33% OFF &#128293;</span>
+        <h2>Class 09th&ndash;12th &mdash; All Subjects Mega Combo</h2>
+        <p>19 Subjects &middot; Complete Bihar Board (BSEB) Theory + Objective (MCQ) pack.</p>
+        <div class="bundle-price-row">
+          <span class="bundle-now">&#8377;1,799</span>
+          <span class="bundle-was">&#8377;5,681</span>
+          <span class="bundle-save-pill">You Save &#8377;3,882 (68.33% OFF)</span>
+        </div>
+      </div>
+      <a class="bundle-cta" href="https://superprofile.bio/vp/class-09th-to-12th-all-subject-" target="_blank"
+        rel="noopener">&#11015; Get Mega Combo</a>
+    </div>
 
   <div class="classrow" id="classRow"></div>
   <div id="content"></div>
@@ -345,151 +603,120 @@
       <h3>&#128176; How Much You Save? (All Combos)</h3>
       <span>Single subject: &#8377;299 &middot; Calculated using &#8377;299/subject</span>
     </div>
-    <div class="savings-grid">
-      <a class="save-card" href="https://superprofile.bio/vp/class-09th-to-12th-all-subject-" target="_blank" rel="noopener">
-        <span class="save-title">Class 9th &ndash; All Subjects</span>
-        <span class="save-sub">Maths, Science, SST (3 Subjects)</span>
-        <div class="save-prices"><span class="save-now">&#8377;499</span><span class="save-was">&#8377;897</span></div>
-        <span class="save-badge">Save &#8377;398 (44.37% OFF)</span>
-      </a>
-      <a class="save-card" href="https://superprofile.bio/vp/QGSxP75W" target="_blank" rel="noopener">
-        <span class="save-title">Class 10th &ndash; All Subjects</span>
-        <span class="save-sub">Maths, Science, SST, Hindi, English, Sanskrit (6 Subjects)</span>
-        <div class="save-prices"><span class="save-now">&#8377;999</span><span class="save-was">&#8377;1,794</span></div>
-        <span class="save-badge">Save &#8377;795 (44.31% OFF)</span>
-      </a>
-      <a class="save-card" href="https://superprofile.bio/vp/wM9bLOaE" target="_blank" rel="noopener">
-        <span class="save-title">Class 11th &ndash; PCMB Combo</span>
-        <span class="save-sub">Physics, Chemistry, Maths, Biology (4 Subjects)</span>
-        <div class="save-prices"><span class="save-now">&#8377;699</span><span class="save-was">&#8377;1,196</span></div>
-        <span class="save-badge">Save &#8377;497 (41.56% OFF)</span>
-      </a>
-      <a class="save-card" href="https://superprofile.bio/vp/Qye47pzL" target="_blank" rel="noopener">
-        <span class="save-title">Class 12th &ndash; All Subjects</span>
-        <span class="save-sub">Physics, Chemistry, Maths, Bio, Hindi, English (6 Subjects)</span>
-        <div class="save-prices"><span class="save-now">&#8377;1,049</span><span class="save-was">&#8377;1,794</span></div>
-        <span class="save-badge">Save &#8377;745 (41.53% OFF)</span>
-      </a>
-      <a class="save-card mega" href="https://superprofile.bio/vp/class-09th-to-12th-all-subject-" target="_blank" rel="noopener">
-        <span class="save-title">Class 9th&ndash;12th Mega Combo</span>
-        <span class="save-sub">All 19 Subjects Combined</span>
-        <div class="save-prices"><span class="save-now">&#8377;1,799</span><span class="save-was">&#8377;5,681</span></div>
-        <span class="save-badge">Save &#8377;3,882 (68.33% OFF) &#128293;</span>
-      </a>
+
+    <div class="help-note">
+      Apni class aur subject select karein aur <strong>Download</strong> button dabayein. Payment complete hote hi aapka
+      file instant mil jayega.<br>
+      Need help? <a href="https://wa.me/918969884164" target="_blank" rel="noopener">WhatsApp</a> &middot; <a
+        href="https://instagram.com/hyerishe" target="_blank" rel="noopener">Instagram (@hyerishe)</a>
     </div>
   </div>
 
-  <div class="help-note">
-    Apni class aur subject select karein aur <strong>Download</strong> button dabayein. Payment complete hote hi aapka file instant mil jayega.<br>
-    Need help? <a href="https://wa.me/918969884164" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="https://instagram.com/hyerishe" target="_blank" rel="noopener">Instagram (@hyerishe)</a>
-  </div>
-</div>
+  <script>
+    const LINK_ONE_SUBJECT = "https://superprofile.bio/vp/rQnh3Qu3";
+    const LINK_ARTS_ALL = "https://superprofile.bio/vp/0FJm7ISx";
+    const LINK_12_ALL = "https://superprofile.bio/vp/Qye47pzL";
+    const LINK_11_ALL = "https://superprofile.bio/vp/wM9bLOaE";
+    const LINK_10_ALL = "https://superprofile.bio/vp/QGSxP75W";
+    const LINK_09_12_ALL = "https://superprofile.bio/vp/class-09th-to-12th-all-subject-";
 
-<script>
-const LINK_ONE_SUBJECT = "https://superprofile.bio/vp/rQnh3Qu3";
-const LINK_ARTS_ALL    = "https://superprofile.bio/vp/0FJm7ISx";
-const LINK_12_ALL      = "https://superprofile.bio/vp/Qye47pzL";
-const LINK_11_ALL      = "https://superprofile.bio/vp/wM9bLOaE";
-const LINK_10_ALL      = "https://superprofile.bio/vp/QGSxP75W";
-const LINK_09_12_ALL   = "https://superprofile.bio/vp/class-09th-to-12th-all-subject-";
+    const DATA_BIHAR = {
+      "Class 9": {
+        "Theory": [
+          { name: "All Subjects Combo (9th)", url: LINK_09_12_ALL, isAll: true, price: "₹499", was: "₹897", off: "Save ₹398 · 44.37% OFF", subCount: "3 Subjects (Maths, Science, SST)" },
+          { name: "All Subjects Mega Combo (9th–12th)", url: LINK_09_12_ALL, isAll: true, price: "₹1,799", was: "₹5,681", off: "Save ₹3,882 · 68.33% OFF 🔥", subCount: "19 Subjects" },
+          { name: "Science", url: LINK_ONE_SUBJECT },
+          { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
+          { name: "Mathematics", url: LINK_ONE_SUBJECT },
+          { name: "Hindi", url: LINK_ONE_SUBJECT },
+          { name: "English", url: LINK_ONE_SUBJECT }
+        ],
+        "Objective (MCQ)": [
+          { name: "All Subjects Combo (9th)", url: LINK_09_12_ALL, isAll: true, price: "₹499", was: "₹897", off: "Save ₹398 · 44.37% OFF", subCount: "3 Subjects (Maths, Science, SST)" },
+          { name: "All Subjects Mega Combo (9th–12th)", url: LINK_09_12_ALL, isAll: true, price: "₹1,799", was: "₹5,681", off: "Save ₹3,882 · 68.33% OFF 🔥", subCount: "19 Subjects" },
+          { name: "Science", url: LINK_ONE_SUBJECT },
+          { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
+          { name: "Mathematics", url: LINK_ONE_SUBJECT },
+          { name: "Hindi", url: LINK_ONE_SUBJECT },
+          { name: "English", url: LINK_ONE_SUBJECT }
+        ]
+      },
+      "Class 10": {
+        "Theory": [
+          { name: "All Subjects Combo (Class 10th)", url: LINK_10_ALL, isAll: true, price: "₹999", was: "₹1,794", off: "Save ₹795 · 44.31% OFF", subCount: "6 Subjects" },
+          { name: "Science", url: LINK_ONE_SUBJECT },
+          { name: "Mathematics", url: LINK_ONE_SUBJECT },
+          { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
+          { name: "Sanskrit", url: LINK_ONE_SUBJECT },
+          { name: "Hindi", url: LINK_ONE_SUBJECT },
+          { name: "English", url: LINK_ONE_SUBJECT }
+        ],
+        "Objective (MCQ)": [
+          { name: "All Subjects Combo (Class 10th)", url: LINK_10_ALL, isAll: true, price: "₹999", was: "₹1,794", off: "Save ₹795 · 44.31% OFF", subCount: "6 Subjects" },
+          { name: "Science", url: LINK_ONE_SUBJECT },
+          { name: "Mathematics", url: LINK_ONE_SUBJECT },
+          { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
+          { name: "Sanskrit", url: LINK_ONE_SUBJECT },
+          { name: "Hindi", url: LINK_ONE_SUBJECT },
+          { name: "English", url: LINK_ONE_SUBJECT }
+        ]
+      },
+      "Class 11": {
+        "Theory": [
+          { name: "PCMB Combo (Class 11th)", url: LINK_11_ALL, isAll: true, price: "₹699", was: "₹1,196", off: "Save ₹497 · 41.56% OFF", subCount: "4 Subjects (PCMB)" },
+          { name: "Physics", url: LINK_ONE_SUBJECT },
+          { name: "Chemistry", url: LINK_ONE_SUBJECT },
+          { name: "Mathematics", url: LINK_ONE_SUBJECT },
+          { name: "Biology", url: LINK_ONE_SUBJECT },
+          { name: "Hindi", url: LINK_ONE_SUBJECT },
+          { name: "English", url: LINK_ONE_SUBJECT }
+        ],
+        "Objective (MCQ)": [
+          { name: "PCMB Combo (Class 11th)", url: LINK_11_ALL, isAll: true, price: "₹699", was: "₹1,196", off: "Save ₹497 · 41.56% OFF", subCount: "4 Subjects (PCMB)" },
+          { name: "Physics", url: LINK_ONE_SUBJECT },
+          { name: "Chemistry", url: LINK_ONE_SUBJECT },
+          { name: "Mathematics", url: LINK_ONE_SUBJECT },
+          { name: "Biology", url: LINK_ONE_SUBJECT },
+          { name: "Hindi", url: LINK_ONE_SUBJECT },
+          { name: "English", url: LINK_ONE_SUBJECT }
+        ]
+      },
+      "Class 12": {
+        "Theory": [
+          { name: "All Subjects Combo (Class 12th)", url: LINK_12_ALL, isAll: true, price: "₹1,049", was: "₹1,794", off: "Save ₹745 · 41.53% OFF", subCount: "6 Subjects" },
+          { name: "Physics", url: LINK_ONE_SUBJECT },
+          { name: "Chemistry", url: LINK_ONE_SUBJECT },
+          { name: "Mathematics", url: LINK_ONE_SUBJECT },
+          { name: "Biology", url: LINK_ONE_SUBJECT },
+          { name: "Hindi", url: LINK_ONE_SUBJECT },
+          { name: "English", url: LINK_ONE_SUBJECT }
+        ],
+        "Objective (MCQ)": [
+          { name: "All Subjects Combo (Class 12th)", url: LINK_12_ALL, isAll: true, price: "₹1,049", was: "₹1,794", off: "Save ₹745 · 41.53% OFF", subCount: "6 Subjects" },
+          { name: "Physics", url: LINK_ONE_SUBJECT },
+          { name: "Chemistry", url: LINK_ONE_SUBJECT },
+          { name: "Mathematics", url: LINK_ONE_SUBJECT },
+          { name: "Biology", url: LINK_ONE_SUBJECT },
+          { name: "Hindi", url: LINK_ONE_SUBJECT },
+          { name: "English", url: LINK_ONE_SUBJECT }
+        ]
+      },
+      "Class 12 Arts": {
+        "Objective (MCQ)": [
+          { name: "All Subjects (Class 12th Arts)", url: LINK_ARTS_ALL, isAll: true },
+          { name: "Grammar", url: LINK_ONE_SUBJECT }
+        ]
+      }
+    };
 
-const DATA_BIHAR = {
-  "Class 9": {
-    "Theory": [
-      { name: "All Subjects Combo (9th)", url: LINK_09_12_ALL, isAll: true, price: "₹499", was: "₹897", off: "Save ₹398 · 44.37% OFF", subCount: "3 Subjects (Maths, Science, SST)" },
-      { name: "All Subjects Mega Combo (9th–12th)", url: LINK_09_12_ALL, isAll: true, price: "₹1,799", was: "₹5,681", off: "Save ₹3,882 · 68.33% OFF 🔥", subCount: "19 Subjects" },
-      { name: "Science", url: LINK_ONE_SUBJECT },
-      { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
-      { name: "Mathematics", url: LINK_ONE_SUBJECT },
-      { name: "Hindi", url: LINK_ONE_SUBJECT },
-      { name: "English", url: LINK_ONE_SUBJECT }
-    ],
-    "Objective (MCQ)": [
-      { name: "All Subjects Combo (9th)", url: LINK_09_12_ALL, isAll: true, price: "₹499", was: "₹897", off: "Save ₹398 · 44.37% OFF", subCount: "3 Subjects (Maths, Science, SST)" },
-      { name: "All Subjects Mega Combo (9th–12th)", url: LINK_09_12_ALL, isAll: true, price: "₹1,799", was: "₹5,681", off: "Save ₹3,882 · 68.33% OFF 🔥", subCount: "19 Subjects" },
-      { name: "Science", url: LINK_ONE_SUBJECT },
-      { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
-      { name: "Mathematics", url: LINK_ONE_SUBJECT },
-      { name: "Hindi", url: LINK_ONE_SUBJECT },
-      { name: "English", url: LINK_ONE_SUBJECT }
-    ]
-  },
-  "Class 10": {
-    "Theory": [
-      { name: "All Subjects Combo (Class 10th)", url: LINK_10_ALL, isAll: true, price: "₹999", was: "₹1,794", off: "Save ₹795 · 44.31% OFF", subCount: "6 Subjects" },
-      { name: "Science", url: LINK_ONE_SUBJECT },
-      { name: "Mathematics", url: LINK_ONE_SUBJECT },
-      { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
-      { name: "Sanskrit", url: LINK_ONE_SUBJECT },
-      { name: "Hindi", url: LINK_ONE_SUBJECT },
-      { name: "English", url: LINK_ONE_SUBJECT }
-    ],
-    "Objective (MCQ)": [
-      { name: "All Subjects Combo (Class 10th)", url: LINK_10_ALL, isAll: true, price: "₹999", was: "₹1,794", off: "Save ₹795 · 44.31% OFF", subCount: "6 Subjects" },
-      { name: "Science", url: LINK_ONE_SUBJECT },
-      { name: "Mathematics", url: LINK_ONE_SUBJECT },
-      { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
-      { name: "Sanskrit", url: LINK_ONE_SUBJECT },
-      { name: "Hindi", url: LINK_ONE_SUBJECT },
-      { name: "English", url: LINK_ONE_SUBJECT }
-    ]
-  },
-  "Class 11": {
-    "Theory": [
-      { name: "PCMB Combo (Class 11th)", url: LINK_11_ALL, isAll: true, price: "₹699", was: "₹1,196", off: "Save ₹497 · 41.56% OFF", subCount: "4 Subjects (PCMB)" },
-      { name: "Physics", url: LINK_ONE_SUBJECT },
-      { name: "Chemistry", url: LINK_ONE_SUBJECT },
-      { name: "Mathematics", url: LINK_ONE_SUBJECT },
-      { name: "Biology", url: LINK_ONE_SUBJECT },
-      { name: "Hindi", url: LINK_ONE_SUBJECT },
-      { name: "English", url: LINK_ONE_SUBJECT }
-    ],
-    "Objective (MCQ)": [
-      { name: "PCMB Combo (Class 11th)", url: LINK_11_ALL, isAll: true, price: "₹699", was: "₹1,196", off: "Save ₹497 · 41.56% OFF", subCount: "4 Subjects (PCMB)" },
-      { name: "Physics", url: LINK_ONE_SUBJECT },
-      { name: "Chemistry", url: LINK_ONE_SUBJECT },
-      { name: "Mathematics", url: LINK_ONE_SUBJECT },
-      { name: "Biology", url: LINK_ONE_SUBJECT },
-      { name: "Hindi", url: LINK_ONE_SUBJECT },
-      { name: "English", url: LINK_ONE_SUBJECT }
-    ]
-  },
-  "Class 12": {
-    "Theory": [
-      { name: "All Subjects Combo (Class 12th)", url: LINK_12_ALL, isAll: true, price: "₹1,049", was: "₹1,794", off: "Save ₹745 · 41.53% OFF", subCount: "6 Subjects" },
-      { name: "Physics", url: LINK_ONE_SUBJECT },
-      { name: "Chemistry", url: LINK_ONE_SUBJECT },
-      { name: "Mathematics", url: LINK_ONE_SUBJECT },
-      { name: "Biology", url: LINK_ONE_SUBJECT },
-      { name: "Hindi", url: LINK_ONE_SUBJECT },
-      { name: "English", url: LINK_ONE_SUBJECT }
-    ],
-    "Objective (MCQ)": [
-      { name: "All Subjects Combo (Class 12th)", url: LINK_12_ALL, isAll: true, price: "₹1,049", was: "₹1,794", off: "Save ₹745 · 41.53% OFF", subCount: "6 Subjects" },
-      { name: "Physics", url: LINK_ONE_SUBJECT },
-      { name: "Chemistry", url: LINK_ONE_SUBJECT },
-      { name: "Mathematics", url: LINK_ONE_SUBJECT },
-      { name: "Biology", url: LINK_ONE_SUBJECT },
-      { name: "Hindi", url: LINK_ONE_SUBJECT },
-      { name: "English", url: LINK_ONE_SUBJECT }
-    ]
-  },
-  "Class 12 Arts": {
-    "Objective (MCQ)": [
-      { name: "All Subjects (Class 12th Arts)", url: LINK_ARTS_ALL, isAll: true },
-      { name: "Grammar", url: LINK_ONE_SUBJECT }
-    ]
-  }
-};
+    const CLASS_ORDER = ["Class 9", "Class 10", "Class 11", "Class 12", "Class 12 Arts"];
+    let activeClass = "Class 10";
 
-const CLASS_ORDER = ["Class 9", "Class 10", "Class 11", "Class 12", "Class 12 Arts"];
-let activeClass = "Class 10";
-
-function ordinal(cls){
-  if(cls.includes("Arts")) return "Class 12th Arts";
-  const n = cls.replace("Class ", "").trim();
-  return `Class ${n === "9" ? "09" : n}th`;
-}
+    function ordinal(cls) {
+      if (cls.includes("Arts")) return "Class 12th Arts";
+      const n = cls.replace("Class ", "").trim();
+      return `Class ${n === "9" ? "09" : n}th`;
+    }
 
 function renderClassRow(){
   const row = document.getElementById('classRow');
@@ -508,56 +735,56 @@ function renderClassRow(){
   });
 }
 
-function renderContent(){
-  const content = document.getElementById('content');
-  content.innerHTML = '';
-  const classData = DATA_BIHAR[activeClass];
-  if(!classData) return;
+    function renderContent() {
+      const content = document.getElementById('content');
+      content.innerHTML = '';
+      const classData = DATA_BIHAR[activeClass];
+      if (!classData) return;
 
-  Object.keys(classData).forEach(sec => {
-    const items = classData[sec];
-    const block = document.createElement('div');
-    block.className = 'section-block';
+      Object.keys(classData).forEach(sec => {
+        const items = classData[sec];
+        const block = document.createElement('div');
+        block.className = 'section-block';
 
-    const head = document.createElement('div');
-    head.className = 'section-head';
-    head.innerHTML = `<span class="eyebrow">${sec}</span>`;
-    block.appendChild(head);
+        const head = document.createElement('div');
+        head.className = 'section-head';
+        head.innerHTML = `<span class="eyebrow">${sec}</span>`;
+        block.appendChild(head);
 
-    const grid = document.createElement('div');
-    grid.className = 'subject-grid';
+        const grid = document.createElement('div');
+        grid.className = 'subject-grid';
 
-    items.forEach(item => {
-      const card = document.createElement('div');
-      card.className = 'subject-card' + (item.isAll ? ' all-card' : '');
+        items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'subject-card' + (item.isAll ? ' all-card' : '');
 
-      const info = document.createElement('div');
-      info.className = 'subject-info';
-      const prefix = item.isAll ? '📦 ' : '';
-      const meta = item.isAll
-        ? `${ordinal(activeClass)} · ${item.subCount || 'Complete Pack'} · BSEB`
-        : `${ordinal(activeClass)} · ${sec} · Single Subject`;
-      const priceHtml = item.price
-        ? `<div class="price-line"><span class="price-now">${item.price}</span><span class="price-was">${item.was}</span><span class="price-off">${item.off}</span></div>`
-        : (item.isAll ? '' : `<div class="price-line"><span class="price-now">₹299</span></div>`);
-      info.innerHTML = `<div class="sname">${prefix}${item.name}</div><div class="smeta">${meta}</div>${priceHtml}`;
+          const info = document.createElement('div');
+          info.className = 'subject-info';
+          const prefix = item.isAll ? '📦 ' : '';
+          const meta = item.isAll
+            ? `${ordinal(activeClass)} · ${item.subCount || 'Complete Pack'} · BSEB`
+            : `${ordinal(activeClass)} · ${sec} · Single Subject`;
+          const priceHtml = item.price
+            ? `<div class="price-line"><span class="price-now">${item.price}</span><span class="price-was">${item.was}</span><span class="price-off">${item.off}</span></div>`
+            : (item.isAll ? '' : `<div class="price-line"><span class="price-now">₹299</span></div>`);
+          info.innerHTML = `<div class="sname">${prefix}${item.name}</div><div class="smeta">${meta}</div>${priceHtml}`;
 
-      const link = document.createElement('a');
-      link.className = 'dl-btn';
-      link.href = item.url;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.innerHTML = '&#11015; Download';
+          const link = document.createElement('a');
+          link.className = 'dl-btn';
+          link.href = item.url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.innerHTML = '&#11015; Download';
 
-      card.appendChild(info);
-      card.appendChild(link);
-      grid.appendChild(card);
-    });
+          card.appendChild(info);
+          card.appendChild(link);
+          grid.appendChild(card);
+        });
 
-    block.appendChild(grid);
-    content.appendChild(block);
-  });
-}
+        block.appendChild(grid);
+        content.appendChild(block);
+      });
+    }
 
 const CLASS_SAVINGS = {
   "Class 9": { title: "Class 9th – All Subjects Combo", subjects: "Maths, Science, SST", total: 3, orig: "₹897", now: "₹499", save: "₹398 (44.37% OFF)", url: LINK_09_12_ALL },
@@ -597,4 +824,5 @@ renderContent();
 renderClassSavings();
 </script>
 </body>
+
 </html>
