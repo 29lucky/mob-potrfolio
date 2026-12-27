@@ -254,6 +254,15 @@ public class ScrollFramesServer
                 return;
             }
 
+            if (string.Equals(rawPath, "/Buy", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(rawPath, "/Buy/", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(rawPath, "/Buy/index.html", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(rawPath, "/Buy.html", StringComparison.OrdinalIgnoreCase))
+            {
+                ServeFile(res, Path.Combine(_rootDir, "Buy", "index.html"), "text/html; charset=utf-8", "no-store");
+                return;
+            }
+
             if (rawPath.StartsWith("/frames/", StringComparison.OrdinalIgnoreCase))
             {
                 ServeSafeFromDir(res, _framesDir, rawPath.Substring("/frames/".Length), "public, max-age=0, must-revalidate");
