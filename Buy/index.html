@@ -336,9 +336,13 @@
     <a class="bundle-cta" href="https://superprofile.bio/vp/class-09th-to-12th-all-subject-" target="_blank" rel="noopener">&#11015; Get Mega Combo</a>
   </div>
 
-  <div class="savings-box">
+  <div class="classrow" id="classRow"></div>
+  <div id="content"></div>
+  <div id="classSavings"></div>
+
+  <div class="savings-box" style="margin-top:24px;">
     <div class="savings-head">
-      <h3>&#128176; How Much You Save?</h3>
+      <h3>&#128176; How Much You Save? (All Combos)</h3>
       <span>Single subject: &#8377;299 &middot; Calculated using &#8377;299/subject</span>
     </div>
     <div class="savings-grid">
@@ -374,9 +378,6 @@
       </a>
     </div>
   </div>
-
-  <div class="classrow" id="classRow"></div>
-  <div id="content"></div>
 
   <div class="help-note">
     Apni class aur subject select karein aur <strong>Download</strong> button dabayein. Payment complete hote hi aapka file instant mil jayega.<br>
@@ -501,6 +502,7 @@ function renderClassRow(){
       activeClass = cls;
       renderClassRow();
       renderContent();
+      renderClassSavings();
     };
     row.appendChild(btn);
   });
@@ -557,8 +559,42 @@ function renderContent(){
   });
 }
 
+const CLASS_SAVINGS = {
+  "Class 9": { title: "Class 9th – All Subjects Combo", subjects: "Maths, Science, SST", total: 3, orig: "₹897", now: "₹499", save: "₹398 (44.37% OFF)", url: LINK_09_12_ALL },
+  "Class 10": { title: "Class 10th – All Subjects Combo", subjects: "Maths, Science, SST, Hindi, English, Sanskrit", total: 6, orig: "₹1,794", now: "₹999", save: "₹795 (44.31% OFF)", url: LINK_10_ALL },
+  "Class 11": { title: "Class 11th – PCMB Combo", subjects: "Physics, Chemistry, Mathematics, Biology", total: 4, orig: "₹1,196", now: "₹699", save: "₹497 (41.56% OFF)", url: LINK_11_ALL },
+  "Class 12": { title: "Class 12th – All Subjects Combo", subjects: "Physics, Chemistry, Mathematics, Biology, Hindi, English", total: 6, orig: "₹1,794", now: "₹1,049", save: "₹745 (41.53% OFF)", url: LINK_12_ALL }
+};
+
+function renderClassSavings(){
+  const box = document.getElementById('classSavings');
+  const info = CLASS_SAVINGS[activeClass];
+  if(!info){ box.innerHTML = ''; return; }
+  box.innerHTML = `
+    <div class="savings-box" style="margin-top:8px;">
+      <div class="savings-head">
+        <h3>&#128176; How Much You Save? &mdash; ${info.title}</h3>
+        <span>${info.total} Subjects &middot; &#8377;299/subject</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:'Helvetica Neue',Arial,sans-serif;">
+        <div>
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:4px;">${info.subjects}</div>
+          <div class="price-line">
+            <span style="font-size:12px;color:var(--muted);">Original:</span>
+            <span class="price-was" style="font-size:13px;">${info.orig}</span>
+            <span style="font-size:12px;color:var(--muted);margin-left:6px;">Combo:</span>
+            <span class="price-now" style="font-size:18px;">${info.now}</span>
+            <span class="price-off" style="font-size:11px;padding:2px 8px;">You Save ${info.save}</span>
+          </div>
+        </div>
+        <a class="dl-btn" href="${info.url}" target="_blank" rel="noopener">&#11015; Get ${activeClass} Combo</a>
+      </div>
+    </div>`;
+}
+
 renderClassRow();
 renderContent();
+renderClassSavings();
 </script>
 </body>
 </html>
