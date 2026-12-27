@@ -287,6 +287,13 @@ public class ScrollFramesServer
                 return;
             }
 
+            if (rawPath.StartsWith("/sections/", StringComparison.OrdinalIgnoreCase))
+            {
+                string sectionName = rawPath.Substring("/sections/".Length);
+                ServeSafeFromDir(res, Path.Combine(_rootDir, "sections"), sectionName, "public, max-age=0, must-revalidate");
+                return;
+            }
+
             if (rawPath == "/favicon.ico")
             {
                 res.StatusCode = 204;
