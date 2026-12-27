@@ -100,6 +100,22 @@
     margin:0; font-family:"Helvetica Neue",Arial,sans-serif;
     font-size:13px; color:rgba(255,255,255,0.85);
   }
+  .bundle-price-row{
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+    margin-top:10px; font-family:"Helvetica Neue",Arial,sans-serif;
+  }
+  .bundle-now{
+    font-size:26px; font-weight:900; color:#ffb300; line-height:1;
+  }
+  .bundle-was{
+    font-size:14px; color:rgba(255,255,255,0.62); text-decoration:line-through;
+  }
+  .bundle-save-pill{
+    font-size:11.5px; font-weight:800;
+    background:rgba(34,197,94,0.22); color:#bbf7d0;
+    border:1px solid rgba(134,239,172,0.45);
+    padding:3px 9px; border-radius:999px;
+  }
   .bundle-cta{
     font-family:"Helvetica Neue",Arial,sans-serif;
     font-size:14px; font-weight:800;
@@ -111,6 +127,74 @@
     transition:transform .15s ease, background .15s ease;
   }
   .bundle-cta:hover{ transform:translateY(-1px); background:#ffc733; }
+
+  /* ============== SAVINGS COMPARISON ============== */
+  .savings-box{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
+  }
+  .savings-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .savings-head h3{
+    margin:0; font-size:17px; color:var(--ink);
+  }
+  .savings-head span{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11.5px; font-weight:600; color:var(--muted);
+  }
+  .savings-grid{
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap:10px;
+  }
+  .save-card{
+    display:flex; flex-direction:column; gap:5px;
+    padding:12px 13px;
+    border-radius:12px;
+    border:1px solid var(--rule);
+    background:var(--paper);
+    text-decoration:none;
+    color:var(--ink);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .save-card:hover{ transform:translateY(-2px); border-color:var(--saffron); }
+  .save-card.mega{
+    background:linear-gradient(135deg, #fff8ec, #ffefd1);
+    border:1.5px solid var(--saffron);
+  }
+  .save-title{ font-size:13px; font-weight:800; color:var(--ink); }
+  .save-sub{ font-size:11px; color:var(--muted); line-height:1.35; }
+  .save-prices{ display:flex; align-items:baseline; gap:7px; margin-top:4px; }
+  .save-now{ font-size:17px; font-weight:900; color:var(--green-dk); }
+  .save-was{ font-size:12px; color:var(--muted); text-decoration:line-through; }
+  .save-badge{
+    display:inline-block; align-self:flex-start;
+    margin-top:2px;
+    font-size:10.5px; font-weight:800;
+    padding:2px 8px; border-radius:999px;
+    background:#dcfce7; color:#166534;
+  }
+  .save-card.mega .save-badge{
+    background:#fee2e2; color:#991b1b;
+  }
+  .price-line{
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    margin-top:4px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+  }
+  .price-now{ font-size:12.5px; font-weight:800; color:var(--green-dk); }
+  .price-was{ font-size:11px; color:var(--muted); text-decoration:line-through; }
+  .price-off{
+    font-size:10px; font-weight:800;
+    background:#dcfce7; color:#166534;
+    padding:1px 6px; border-radius:999px;
+  }
 
   /* ============== CLASS TABS ============== */
   .classrow{
@@ -240,11 +324,55 @@
 <div class="wrap">
   <div class="bundle-hero">
     <div>
-      <span class="bundle-badge">Best Value Bundle</span>
-      <h2>Class 09th to 12th &mdash; All Subjects</h2>
-      <p>Complete Bihar Board (BSEB) Theory + Objective (MCQ) combo pack.</p>
+      <span class="bundle-badge">Mega Combo &middot; 68.33% OFF &#128293;</span>
+      <h2>Class 09th&ndash;12th &mdash; All Subjects Mega Combo</h2>
+      <p>19 Subjects &middot; Complete Bihar Board (BSEB) Theory + Objective (MCQ) pack.</p>
+      <div class="bundle-price-row">
+        <span class="bundle-now">&#8377;1,799</span>
+        <span class="bundle-was">&#8377;5,681</span>
+        <span class="bundle-save-pill">You Save &#8377;3,882 (68.33% OFF)</span>
+      </div>
     </div>
-    <a class="bundle-cta" href="https://superprofile.bio/vp/class-09th-to-12th-all-subject-" target="_blank" rel="noopener">&#11015; Download All (9th&ndash;12th)</a>
+    <a class="bundle-cta" href="https://superprofile.bio/vp/class-09th-to-12th-all-subject-" target="_blank" rel="noopener">&#11015; Get Mega Combo</a>
+  </div>
+
+  <div class="savings-box">
+    <div class="savings-head">
+      <h3>&#128176; How Much You Save?</h3>
+      <span>Single subject: &#8377;299 &middot; Calculated using &#8377;299/subject</span>
+    </div>
+    <div class="savings-grid">
+      <a class="save-card" href="https://superprofile.bio/vp/class-09th-to-12th-all-subject-" target="_blank" rel="noopener">
+        <span class="save-title">Class 9th &ndash; All Subjects</span>
+        <span class="save-sub">Maths, Science, SST (3 Subjects)</span>
+        <div class="save-prices"><span class="save-now">&#8377;499</span><span class="save-was">&#8377;897</span></div>
+        <span class="save-badge">Save &#8377;398 (44.37% OFF)</span>
+      </a>
+      <a class="save-card" href="https://superprofile.bio/vp/QGSxP75W" target="_blank" rel="noopener">
+        <span class="save-title">Class 10th &ndash; All Subjects</span>
+        <span class="save-sub">Maths, Science, SST, Hindi, English, Sanskrit (6 Subjects)</span>
+        <div class="save-prices"><span class="save-now">&#8377;999</span><span class="save-was">&#8377;1,794</span></div>
+        <span class="save-badge">Save &#8377;795 (44.31% OFF)</span>
+      </a>
+      <a class="save-card" href="https://superprofile.bio/vp/wM9bLOaE" target="_blank" rel="noopener">
+        <span class="save-title">Class 11th &ndash; PCMB Combo</span>
+        <span class="save-sub">Physics, Chemistry, Maths, Biology (4 Subjects)</span>
+        <div class="save-prices"><span class="save-now">&#8377;699</span><span class="save-was">&#8377;1,196</span></div>
+        <span class="save-badge">Save &#8377;497 (41.56% OFF)</span>
+      </a>
+      <a class="save-card" href="https://superprofile.bio/vp/Qye47pzL" target="_blank" rel="noopener">
+        <span class="save-title">Class 12th &ndash; All Subjects</span>
+        <span class="save-sub">Physics, Chemistry, Maths, Bio, Hindi, English (6 Subjects)</span>
+        <div class="save-prices"><span class="save-now">&#8377;1,049</span><span class="save-was">&#8377;1,794</span></div>
+        <span class="save-badge">Save &#8377;745 (41.53% OFF)</span>
+      </a>
+      <a class="save-card mega" href="https://superprofile.bio/vp/class-09th-to-12th-all-subject-" target="_blank" rel="noopener">
+        <span class="save-title">Class 9th&ndash;12th Mega Combo</span>
+        <span class="save-sub">All 19 Subjects Combined</span>
+        <div class="save-prices"><span class="save-now">&#8377;1,799</span><span class="save-was">&#8377;5,681</span></div>
+        <span class="save-badge">Save &#8377;3,882 (68.33% OFF) &#128293;</span>
+      </a>
+    </div>
   </div>
 
   <div class="classrow" id="classRow"></div>
@@ -267,7 +395,8 @@ const LINK_09_12_ALL   = "https://superprofile.bio/vp/class-09th-to-12th-all-sub
 const DATA_BIHAR = {
   "Class 9": {
     "Theory": [
-      { name: "All Subjects (9th–12th Bundle)", url: LINK_09_12_ALL, isAll: true },
+      { name: "All Subjects Combo (9th)", url: LINK_09_12_ALL, isAll: true, price: "₹499", was: "₹897", off: "Save ₹398 · 44.37% OFF", subCount: "3 Subjects (Maths, Science, SST)" },
+      { name: "All Subjects Mega Combo (9th–12th)", url: LINK_09_12_ALL, isAll: true, price: "₹1,799", was: "₹5,681", off: "Save ₹3,882 · 68.33% OFF 🔥", subCount: "19 Subjects" },
       { name: "Science", url: LINK_ONE_SUBJECT },
       { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
       { name: "Mathematics", url: LINK_ONE_SUBJECT },
@@ -275,7 +404,8 @@ const DATA_BIHAR = {
       { name: "English", url: LINK_ONE_SUBJECT }
     ],
     "Objective (MCQ)": [
-      { name: "All Subjects (9th–12th Bundle)", url: LINK_09_12_ALL, isAll: true },
+      { name: "All Subjects Combo (9th)", url: LINK_09_12_ALL, isAll: true, price: "₹499", was: "₹897", off: "Save ₹398 · 44.37% OFF", subCount: "3 Subjects (Maths, Science, SST)" },
+      { name: "All Subjects Mega Combo (9th–12th)", url: LINK_09_12_ALL, isAll: true, price: "₹1,799", was: "₹5,681", off: "Save ₹3,882 · 68.33% OFF 🔥", subCount: "19 Subjects" },
       { name: "Science", url: LINK_ONE_SUBJECT },
       { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
       { name: "Mathematics", url: LINK_ONE_SUBJECT },
@@ -285,7 +415,7 @@ const DATA_BIHAR = {
   },
   "Class 10": {
     "Theory": [
-      { name: "All Subjects (Class 10th)", url: LINK_10_ALL, isAll: true },
+      { name: "All Subjects Combo (Class 10th)", url: LINK_10_ALL, isAll: true, price: "₹999", was: "₹1,794", off: "Save ₹795 · 44.31% OFF", subCount: "6 Subjects" },
       { name: "Science", url: LINK_ONE_SUBJECT },
       { name: "Mathematics", url: LINK_ONE_SUBJECT },
       { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
@@ -294,7 +424,7 @@ const DATA_BIHAR = {
       { name: "English", url: LINK_ONE_SUBJECT }
     ],
     "Objective (MCQ)": [
-      { name: "All Subjects (Class 10th)", url: LINK_10_ALL, isAll: true },
+      { name: "All Subjects Combo (Class 10th)", url: LINK_10_ALL, isAll: true, price: "₹999", was: "₹1,794", off: "Save ₹795 · 44.31% OFF", subCount: "6 Subjects" },
       { name: "Science", url: LINK_ONE_SUBJECT },
       { name: "Mathematics", url: LINK_ONE_SUBJECT },
       { name: "Social Science (SST)", url: LINK_ONE_SUBJECT },
@@ -305,7 +435,7 @@ const DATA_BIHAR = {
   },
   "Class 11": {
     "Theory": [
-      { name: "All Subjects (Class 11th)", url: LINK_11_ALL, isAll: true },
+      { name: "PCMB Combo (Class 11th)", url: LINK_11_ALL, isAll: true, price: "₹699", was: "₹1,196", off: "Save ₹497 · 41.56% OFF", subCount: "4 Subjects (PCMB)" },
       { name: "Physics", url: LINK_ONE_SUBJECT },
       { name: "Chemistry", url: LINK_ONE_SUBJECT },
       { name: "Mathematics", url: LINK_ONE_SUBJECT },
@@ -314,7 +444,7 @@ const DATA_BIHAR = {
       { name: "English", url: LINK_ONE_SUBJECT }
     ],
     "Objective (MCQ)": [
-      { name: "All Subjects (Class 11th)", url: LINK_11_ALL, isAll: true },
+      { name: "PCMB Combo (Class 11th)", url: LINK_11_ALL, isAll: true, price: "₹699", was: "₹1,196", off: "Save ₹497 · 41.56% OFF", subCount: "4 Subjects (PCMB)" },
       { name: "Physics", url: LINK_ONE_SUBJECT },
       { name: "Chemistry", url: LINK_ONE_SUBJECT },
       { name: "Mathematics", url: LINK_ONE_SUBJECT },
@@ -325,7 +455,7 @@ const DATA_BIHAR = {
   },
   "Class 12": {
     "Theory": [
-      { name: "All Subjects (Class 12th)", url: LINK_12_ALL, isAll: true },
+      { name: "All Subjects Combo (Class 12th)", url: LINK_12_ALL, isAll: true, price: "₹1,049", was: "₹1,794", off: "Save ₹745 · 41.53% OFF", subCount: "6 Subjects" },
       { name: "Physics", url: LINK_ONE_SUBJECT },
       { name: "Chemistry", url: LINK_ONE_SUBJECT },
       { name: "Mathematics", url: LINK_ONE_SUBJECT },
@@ -334,7 +464,7 @@ const DATA_BIHAR = {
       { name: "English", url: LINK_ONE_SUBJECT }
     ],
     "Objective (MCQ)": [
-      { name: "All Subjects (Class 12th)", url: LINK_12_ALL, isAll: true },
+      { name: "All Subjects Combo (Class 12th)", url: LINK_12_ALL, isAll: true, price: "₹1,049", was: "₹1,794", off: "Save ₹745 · 41.53% OFF", subCount: "6 Subjects" },
       { name: "Physics", url: LINK_ONE_SUBJECT },
       { name: "Chemistry", url: LINK_ONE_SUBJECT },
       { name: "Mathematics", url: LINK_ONE_SUBJECT },
@@ -403,9 +533,12 @@ function renderContent(){
       info.className = 'subject-info';
       const prefix = item.isAll ? '📦 ' : '';
       const meta = item.isAll
-        ? `${ordinal(activeClass)} · Complete Pack · BSEB`
+        ? `${ordinal(activeClass)} · ${item.subCount || 'Complete Pack'} · BSEB`
         : `${ordinal(activeClass)} · ${sec} · Single Subject`;
-      info.innerHTML = `<div class="sname">${prefix}${item.name}</div><div class="smeta">${meta}</div>`;
+      const priceHtml = item.price
+        ? `<div class="price-line"><span class="price-now">${item.price}</span><span class="price-was">${item.was}</span><span class="price-off">${item.off}</span></div>`
+        : (item.isAll ? '' : `<div class="price-line"><span class="price-now">₹299</span></div>`);
+      info.innerHTML = `<div class="sname">${prefix}${item.name}</div><div class="smeta">${meta}</div>${priceHtml}`;
 
       const link = document.createElement('a');
       link.className = 'dl-btn';
