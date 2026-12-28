@@ -26,8 +26,8 @@ input,textarea,select{width:100%;padding:10px;border:1px solid #8a94a6;border-ra
 .row input,.c input{width:auto;margin-right:8px}
 button{width:100%;padding:14px;border:0;border-radius:6px;background:#14452f;color:#fff;font:600 1.05rem system-ui;cursor:pointer}
 button:disabled{opacity:.7;cursor:wait}
-#waBtn{margin-top:10px;background:#25d366;color:#08210f}
-#waBtn:hover{background:#1ebe5d}
+#wa{background:#25d366;color:#08210f}
+#wa:hover{background:#1ebe5d}
 #msg{font-weight:600;text-align:center}
 </style>
 </head>
@@ -60,7 +60,9 @@ button:disabled{opacity:.7;cursor:wait}
 <label>9. Which classes do you teach? *<input name="Classes" type="text" required placeholder="Class 6–12, competitive exams"></label>
 <label>10. Subjects taught *<input name="Subjects" type="text" required></label>
 <label>11. Board<input name="Board" type="text" placeholder="Bihar Board, CBSE, JAC"></label>
-<label>12. Course fees<textarea name="Fees"></textarea></label>
+<p>12. Course fees (optional)</p>
+<div id="fees"></div>
+<p><button type="button" id="addfee">Add class fee</button></p>
 <label>13. Batch timings<input name="Timings" type="text"></label>
 <label>14. Teaching mode<select name="Mode"><option>Offline</option><option>Online</option><option>Both</option></select></label>
 </fieldset>
@@ -69,8 +71,10 @@ button:disabled{opacity:.7;cursor:wait}
 <label>15. Coaching logo link<input name="Logo link" type="url"></label>
 <label>16. Coaching, classroom and teacher photos link<input name="Photos link" type="url"></label>
 <label>17. Student result / achievement photos link<input name="Results link" type="url"></label>
+<p><b>Aap photos WhatsApp par bhi bhej sakte hain: 6200327781</b></p>
 <p class="row"><label><input type="checkbox" name="Permission" value="Yes"> In photos ko publish karne ki permission hai</label></p>
 <label>18. Preferred website colours<input name="Colours" type="text"></label>
+<label>Koi website jo aapko pasand ho (link)<input name="Reference website" placeholder="example.com"></label>
 </fieldset>
 <fieldset><legend>Website features</legend>
 <p>19. Which features do you need? (Select all that apply)</p>
@@ -88,14 +92,9 @@ button:disabled{opacity:.7;cursor:wait}
 </fieldset>
 
 <fieldset><legend>Founder, Principal and Teachers</legend>
-<label>Founder name<input name="Founder name"></label>
-<label>Founder subject<input name="Founder subject"></label>
-<label>Founder experience<input name="Founder experience"></label>
-<label>Principal name<input name="Principal name"></label>
-<label>Principal subject<input name="Principal subject"></label>
-<label>Principal experience<input name="Principal experience"></label>
-<div id="teachers"><div class="t"><p><b>Teacher 1</b></p><label>Name<input name="Teacher 1 name"></label><label>Subject<input name="Teacher 1 subject"></label><label>Experience (years)<input name="Teacher 1 experience" type="number" min="0"></label></div></div>
-<p><button type="button" id="add">Add one more teacher</button></p>
+<label>Founder name<input name="Founder name"></label><label>Founder experience<input name="Founder experience"></label><label>Principal name<input name="Principal name"></label><label>Principal experience<input name="Principal experience"></label>
+<div id="teachers"></div>
+<p><button type="button" id="add">Add teacher (optional)</button></p>
 </fieldset>
 <fieldset><legend>Price and domain</legend>
 <p><b>Website cost: ₹1499 + domain charge.</b> Domain means your coaching’s web name, for example yourcoaching.in. The domain charge depends on the name and extension you choose.</p>
@@ -109,8 +108,8 @@ button:disabled{opacity:.7;cursor:wait}
 <ul><li>50% advance payment to start the project.</li><li>50% remaining payment after website delivery.</li></ul>
 <label class="c"><input type="checkbox" name="Payment terms accepted" value="Yes" required> I agree to these payment terms *</label>
 </fieldset>
+<p><button type="button" id="wa">Send on WhatsApp</button></p>
 <button id="b">Details bhejein</button>
-<button type="button" id="waBtn">Send on WhatsApp</button>
 <p id="msg" role="status"></p>
 </form>
 </main>
@@ -131,26 +130,27 @@ f.addEventListener('submit', async e => {
   }
   b.disabled = false;
 });
-let n = 1;
-const box = document.getElementById('teachers');
-const first = box.firstElementChild.outerHTML;
-document.getElementById('add').addEventListener('click', () => {
-  n++;
-  box.insertAdjacentHTML('beforeend', first.replaceAll('Teacher 1', 'Teacher ' + n));
-});
-f.addEventListener('reset', () => { while (box.children.length > 1) box.lastElementChild.remove(); n = 1; });
-document.getElementById('waBtn').addEventListener('click', () => {
+function rows(box, btn, make) {
+  let n = 0;
+  const el = document.getElementById(box);
+  document.getElementById(btn).addEventListener('click', () => el.insertAdjacentHTML('beforeend', make(++n)));
+  f.addEventListener('reset', () => { el.innerHTML = ''; n = 0; });
+}
+const field = (name, label, type = 'text') => `<label>${label}<input name="${name}" type="${type}"></label>`;
+rows('teachers', 'add', n => `<p><b>Teacher ${n}</b></p>` +
+  field(`Teacher ${n} name`, 'Name') + field(`Teacher ${n} subject`, 'Subject') +
+  field(`Teacher ${n} mobile`, 'Mobile no.', 'tel') + field(`Teacher ${n} experience`, 'Teaching experience'));
+const classes = ['1','2','3','4','5','6','7','8','9','10','11','12','Competitive exam','Other'];
+rows('fees', 'addfee', n => `<p><b>Fee ${n}</b></p><label>Class<select name="Fee ${n} class"><option value="">Select class</option>${classes.map(c => `<option>${c}</option>`).join('')}</select></label>` +
+  field(`Fee ${n} price`, 'Price (₹)') + field(`Fee ${n} batch`, 'Batch') + field(`Fee ${n} extra`, 'Extra details (khud likhein)'));
+document.getElementById('addfee').click();
+document.getElementById('wa').addEventListener('click', () => {
   if (!f.reportValidity()) return;
-  const fd = new FormData(f);
-  const lines = ['*New Coaching Registration*'];
-  for (const [key, val] of fd.entries()) {
-    if (key === 'access_key' || key === 'subject') continue;
-    const v = String(val).trim();
-    if (!v) continue;
-    lines.push(`${key}: ${v}`);
-  }
-  const url = 'https://wa.me/916200327781?text=' + encodeURIComponent(lines.join('\n'));
-  window.open(url, '_blank', 'noopener');
+  const lines = [...new FormData(f)]
+    .filter(([k, v]) => v.trim() && k !== 'access_key' && k !== 'subject')
+    .map(([k, v]) => k + ': ' + v.trim());
+  window.open('https://wa.me/916200327781?text=' + encodeURIComponent('New coaching registration\n' + lines.join('\n')), '_blank');
+  msg.textContent = 'WhatsApp is opening. Press Send there to finish.';
 });
 </script>
 </body>
