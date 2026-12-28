@@ -26,6 +26,8 @@ input,textarea,select{width:100%;padding:10px;border:1px solid #8a94a6;border-ra
 .row input,.c input{width:auto;margin-right:8px}
 button{width:100%;padding:14px;border:0;border-radius:6px;background:#14452f;color:#fff;font:600 1.05rem system-ui;cursor:pointer}
 button:disabled{opacity:.7;cursor:wait}
+#waBtn{margin-top:10px;background:#25d366;color:#08210f}
+#waBtn:hover{background:#1ebe5d}
 #msg{font-weight:600;text-align:center}
 </style>
 </head>
@@ -108,6 +110,7 @@ button:disabled{opacity:.7;cursor:wait}
 <label class="c"><input type="checkbox" name="Payment terms accepted" value="Yes" required> I agree to these payment terms *</label>
 </fieldset>
 <button id="b">Details bhejein</button>
+<button type="button" id="waBtn">Send on WhatsApp</button>
 <p id="msg" role="status"></p>
 </form>
 </main>
@@ -136,6 +139,19 @@ document.getElementById('add').addEventListener('click', () => {
   box.insertAdjacentHTML('beforeend', first.replaceAll('Teacher 1', 'Teacher ' + n));
 });
 f.addEventListener('reset', () => { while (box.children.length > 1) box.lastElementChild.remove(); n = 1; });
+document.getElementById('waBtn').addEventListener('click', () => {
+  if (!f.reportValidity()) return;
+  const fd = new FormData(f);
+  const lines = ['*New Coaching Registration*'];
+  for (const [key, val] of fd.entries()) {
+    if (key === 'access_key' || key === 'subject') continue;
+    const v = String(val).trim();
+    if (!v) continue;
+    lines.push(`${key}: ${v}`);
+  }
+  const url = 'https://wa.me/916200327781?text=' + encodeURIComponent(lines.join('\n'));
+  window.open(url, '_blank', 'noopener');
+});
 </script>
 </body>
 </html>
