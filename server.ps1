@@ -245,6 +245,15 @@ public class ScrollFramesServer
                 return;
             }
 
+            if (string.Equals(rawPath, "/formfill2", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(rawPath, "/formfill2/", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(rawPath, "/formfill2/index.html", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(rawPath, "/formfill2.html", StringComparison.OrdinalIgnoreCase))
+            {
+                ServeFile(res, Path.Combine(_rootDir, "formfill2", "index.html"), "text/html; charset=utf-8", "no-store");
+                return;
+            }
+
             if (string.Equals(rawPath, "/45", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(rawPath, "/45/", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(rawPath, "/45/index.html", StringComparison.OrdinalIgnoreCase)
