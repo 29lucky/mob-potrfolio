@@ -1,101 +1,141 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="hi-Latn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Formlink — Join the project team</title>
-<meta name="claude:search" content="A joining form for people who want to work together on tech projects. Visitors enter their name and contact, pick skills and level, and send the details as a WhatsApp message.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form fill — Coaching Registration Form</title>
 <style>
-:root{--bg:#eef1fb;--ink:#161a3a;--card:#fff;--line:#b9c0e0;--accent:#3440c9;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10132b;--ink:#eceefd;--card:#1a1e40;--line:#444b80;--accent:#a9b1ff;--on:#10132b;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#10132b;--ink:#eceefd;--card:#1a1e40;--line:#444b80;--accent:#a9b1ff;--on:#10132b;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:34rem;margin:0 auto;padding:max(14px,env(safe-area-inset-top,14px)) 1.25rem 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand-logo{width:38px;height:38px;border-radius:10px;object-fit:cover;border:1.5px solid var(--line);display:block}
-.brand-word{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+body{margin:0;background:#e9eef6;color:#14213d;font:16px/1.5 system-ui,sans-serif}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:640px;margin:0 auto;padding:12px 16px;background:rgba(233,238,246,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#14213d}
+.brand-logo{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1.5px solid #8a94a6;display:block}
+.brand-word{font-size:1.1rem;font-weight:800;letter-spacing:-0.01em}
 .brand-word span{color:#ff253a}
-.close-btn{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:24px;font-weight:600;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:transform .15s ease,background .15s ease,color .15s ease}
-.close-btn:hover{transform:scale(1.06);background:var(--accent);color:var(--on);border-color:var(--accent)}
-.close-btn:focus-visible,.brand:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-main{max-width:34rem;margin:auto;padding:.75rem 1.25rem 2.5rem}
-h1{font-size:clamp(2.2rem,9vw,3.4rem);line-height:1;margin:0 0 .75rem;font-weight:800}
-label,legend{display:block;font-weight:600;margin:1.25rem 0 .4rem;padding:0}
-input[type=text],input[type=tel],select,textarea{width:100%;padding:.75rem;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px}
-fieldset{border:0;margin:0;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.chips label{margin:0;font-weight:400;cursor:pointer}
-.chips input{position:absolute;opacity:0}
-.chips span{display:block;padding:.5rem .9rem;border:1.5px solid var(--line);border-radius:99px;background:var(--card)}
-.chips input:checked+span{background:#15803d;border-color:#15803d;color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
-button,.send{display:block;width:100%;margin-top:1.5rem;padding:.9rem;font:600 1.05rem inherit;font-family:inherit;text-align:center;text-decoration:none;background:var(--accent);color:var(--on);border:0;border-radius:8px;cursor:pointer}
-#err{font-weight:600}
-#wa{background:#25d366;color:#08210f}
-#ig{background:linear-gradient(45deg,#f58529,#dd2a7b 45%,#8134af 75%,#515bd4);color:#fff}
+.close-btn{width:38px;height:38px;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;color:#14213d;border:1.5px solid #8a94a6;font-size:24px;font-weight:600;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.1);transition:transform .15s ease,background .15s ease,color .15s ease}
+.close-btn:hover{transform:scale(1.06);background:#14452f;color:#fff;border-color:#14452f}
+main{max-width:640px;margin:auto;padding:4px 16px 32px}
+header.form-head{background:#14452f;color:#fff;padding:24px;border-bottom:8px solid #b07d3c;border-radius:8px 8px 0 0}
+h1{margin:0;font-size:1.7rem}
+form{background:#fff;padding:20px;border-radius:0 0 8px 8px;box-shadow:0 8px 24px rgba(20,33,61,.08)}
+fieldset{border:0;padding:0;margin:0 0 24px}
+legend{font-weight:700;font-size:1.15rem;margin-bottom:8px}
+label{display:block;margin-top:12px}
+input,textarea,select{width:100%;padding:10px;border:1px solid #8a94a6;border-radius:6px;font:inherit;background:#fff;color:inherit}
+.row label{display:inline-block;margin-right:14px}
+.row input,.c input{width:auto;margin-right:8px}
+button{width:100%;padding:14px;border:0;border-radius:6px;background:#14452f;color:#fff;font:600 1.05rem system-ui;cursor:pointer}
+button:disabled{opacity:.7;cursor:wait}
+#msg{font-weight:600;text-align:center}
 </style>
 </head>
 <body>
-<header class="topbar">
+<div class="topbar">
   <a class="brand" href="../" aria-label="Luckye — Open Portfolio">
-    <img class="brand-logo" src="../assets/logo.jpg" alt="Luckye logo" width="38" height="38">
+    <img class="brand-logo" src="../assets/logo.jpg" alt="Luckye logo" width="36" height="36">
     <span class="brand-word"><span>L</span>uckye</span>
   </a>
   <a class="close-btn" href="../" aria-label="Close form and open portfolio" title="Close &amp; Open Portfolio">&times;</a>
-</header>
+</div>
 <main>
-<h1>Let’s build projects together</h1>
-<p style="font-size:1.15rem;font-weight:600">We have projects and clients. Full, partial or beginner-level knowledge, everyone can apply.</p>
-<form id="f" novalidate>
-<label for="n">Your name</label><input type="text" id="n" autocomplete="name">
-<label for="p">WhatsApp number (optional)</label><input type="tel" id="p" autocomplete="tel">
-<fieldset><legend>What do you know?</legend><div class="chips" id="skills"></div></fieldset>
-<label for="l">Your level</label>
-<select id="l"><option>Beginner</option><option>Partial knowledge</option><option>Full knowledge</option></select>
-<fieldset><legend>Have you worked with any client before?</legend><div class="chips"><label><input type="radio" name="c" value="Yes"><span>Yes</span></label><label><input type="radio" name="c" value="No"><span>No</span></label></div></fieldset>
-<label for="w">Anything you have made? (optional)</label><textarea id="w" rows="3"></textarea>
-<p id="err" role="alert"></p>
+<header class="form-head"><h1>Coaching Registration</h1>Sir/Ma’am, please fill in the details below so we can create your coaching website. * wale box zaroori hain.</header>
+<form id="f">
+<!-- Yahan apni Web3Forms access key dalein -->
+<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+<input type="hidden" name="subject" value="Nayi coaching registration">
+
+<fieldset><legend>Coaching details</legend>
+<label>1. Coaching name *<input name="Coaching name" type="text" required></label>
+<label>2. Teacher / Director’s name *<input name="Director" type="text" required></label>
+<label>3. Coaching tagline (if any)<input name="Tagline" type="text"></label>
+<label>4. Full coaching address *<textarea name="Address" required></textarea></label>
+<label>5. Contact number *<input name="Contact" type="tel" required pattern="[6-9][0-9]{9}" title="10 digit mobile number"></label>
+<label>6. WhatsApp number<input name="WhatsApp" type="tel" pattern="[6-9][0-9]{9}" title="10 digit mobile number"></label>
+<label>7. Email address *<input name="email" type="email" required></label>
+<label>8. Google Maps location link<input name="Map" type="url"></label>
+</fieldset>
+<fieldset><legend>Classes and courses</legend>
+<label>9. Which classes do you teach? *<input name="Classes" type="text" required placeholder="Class 6–12, competitive exams"></label>
+<label>10. Subjects taught *<input name="Subjects" type="text" required></label>
+<label>11. Board<input name="Board" type="text" placeholder="Bihar Board, CBSE, JAC"></label>
+<label>12. Course fees<textarea name="Fees"></textarea></label>
+<label>13. Batch timings<input name="Timings" type="text"></label>
+<label>14. Teaching mode<select name="Mode"><option>Offline</option><option>Online</option><option>Both</option></select></label>
+</fieldset>
+<fieldset><legend>Photos and design</legend>
+<p>Photos Google Drive mein upload karke link paste karein. Sharing “Anyone with the link” rakhein.</p>
+<label>15. Coaching logo link<input name="Logo link" type="url"></label>
+<label>16. Coaching, classroom and teacher photos link<input name="Photos link" type="url"></label>
+<label>17. Student result / achievement photos link<input name="Results link" type="url"></label>
+<p class="row"><label><input type="checkbox" name="Permission" value="Yes"> In photos ko publish karne ki permission hai</label></p>
+<label>18. Preferred website colours<input name="Colours" type="text"></label>
+</fieldset>
+<fieldset><legend>Website features</legend>
+<p>19. Which features do you need? (Select all that apply)</p>
+<label class="c"><input type="checkbox" name="Feature 1" value="Course and fee details"> Course and fee details</label>
+<label class="c"><input type="checkbox" name="Feature 2" value="Online admission form"> Online admission form</label>
+<label class="c"><input type="checkbox" name="Feature 3" value="WhatsApp contact button"> WhatsApp contact button</label>
+<label class="c"><input type="checkbox" name="Feature 4" value="Google Maps"> Google Maps</label>
+<label class="c"><input type="checkbox" name="Feature 5" value="Student results and testimonials"> Student results and testimonials</label>
+<label class="c"><input type="checkbox" name="Feature 6" value="Photo gallery"> Photo gallery</label>
+<label class="c"><input type="checkbox" name="Feature 7" value="Notes and PDF downloads"> Notes and PDF downloads</label>
+<label class="c"><input type="checkbox" name="Feature 8" value="Online tests"> Online tests</label>
+<label class="c"><input type="checkbox" name="Feature 9" value="Student login"> Student login</label>
+<label>20. Social media links<textarea name="Social"></textarea></label>
+<label>21. Any other requirements?<textarea name="Other"></textarea></label>
+</fieldset>
+
+<fieldset><legend>Founder, Principal and Teachers</legend>
+<label>Founder name<input name="Founder name"></label>
+<label>Founder subject<input name="Founder subject"></label>
+<label>Founder experience<input name="Founder experience"></label>
+<label>Principal name<input name="Principal name"></label>
+<label>Principal subject<input name="Principal subject"></label>
+<label>Principal experience<input name="Principal experience"></label>
+<div id="teachers"><div class="t"><p><b>Teacher 1</b></p><label>Name<input name="Teacher 1 name"></label><label>Subject<input name="Teacher 1 subject"></label><label>Experience (years)<input name="Teacher 1 experience" type="number" min="0"></label></div></div>
+<p><button type="button" id="add">Add one more teacher</button></p>
+</fieldset>
+<fieldset><legend>Price and domain</legend>
+<p><b>Website cost: ₹1499 + domain charge.</b> Domain means your coaching’s web name, for example yourcoaching.in. The domain charge depends on the name and extension you choose.</p>
+<label>Preferred domain name<input name="Domain name" placeholder="yourcoachingname"></label>
+<label>Extension<select name="Extension"><option>.com</option><option>.in</option><option>.co.in</option><option>.org</option><option>.org.in</option><option>.net</option><option>.academy</option><option>.education</option><option>.school</option><option>.classes</option><option>.institute</option><option>.online</option><option>.training</option><option>.co</option><option>.tech</option><option>Other</option></select></label>
+<label>If other, write it here<input name="Other extension"></label>
+</fieldset>
+<fieldset><legend>Delivery and payment</legend>
+<p>🚀 Website delivery within 3–7 days.</p>
+<p>💳 Payment terms:</p>
+<ul><li>50% advance payment to start the project.</li><li>50% remaining payment after website delivery.</li></ul>
+<label class="c"><input type="checkbox" name="Payment terms accepted" value="Yes" required> I agree to these payment terms *</label>
+</fieldset>
+<button id="b">Details bhejein</button>
+<p id="msg" role="status"></p>
 </form>
-<p id="note">For Instagram, paste the copied message in the chat and press send.</p>
-<a class="send" id="wa" href="https://wa.me/918969884164" target="_blank" rel="noopener">Send on WhatsApp</a>
-<a class="send" id="ig" href="https://ig.me/m/hyerishe" target="_blank" rel="noopener">Send on Instagram (@hyerishe)</a>
-<label for="m">Your message (press and hold to copy)</label><textarea id="m" rows="7" readonly></textarea>
 </main>
 <script>
-const NUMBER = "918969884164";
-const $ = id => document.getElementById(id);
-["AI automation","Vibe coding","SaaS development","Digital product sales","Backend development","UGC avatars","Full stack development","Performance marketing"].forEach(s => {
-  const l = document.createElement("label");
-  l.innerHTML = '<input type="checkbox"><span></span>';
-  l.firstChild.value = s; l.lastChild.textContent = s;
-  $("skills").appendChild(l);
+const f = document.getElementById('f'), b = document.getElementById('b'), msg = document.getElementById('msg');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  b.disabled = true;
+  msg.textContent = 'Bhej rahe hain...';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(f) });
+    const data = await res.json();
+    if (!data.success) throw new Error();
+    msg.textContent = 'Aapki details bhej di gayi hain.';
+    f.reset();
+  } catch {
+    msg.textContent = 'Details nahi gayi. Internet aur access key check karke dobara bhejein.';
+  }
+  b.disabled = false;
 });
-function build() {
-  const skills = [...document.querySelectorAll("#skills input:checked")].map(i => i.value);
-  const name = $("n").value.trim(), phone = $("p").value.trim();
-  const ok = name && skills.length;
-  const msg = `Hi, I want to join the project team.\nName: ${name}\nWhatsApp: ${phone || "-"}\nSkills: ${skills.join(", ")}\nLevel: ${$("l").value}\nWorked with a client: ${document.querySelector("input[name=c]:checked")?.value || "-"}\nWork: ${$("w").value.trim() || "-"}`;
-  $("m").value = msg;
-  $("wa").href = "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(msg);
-  return ok;
-}
-$("f").addEventListener("submit", e => e.preventDefault());
-$("f").addEventListener("input", () => { $("err").textContent = ""; build(); });
-["wa", "ig"].forEach(id => $(id).addEventListener("click", e => {
-  if (!build()) {
-    e.preventDefault();
-    $("err").textContent = "Add your name and pick at least one skill.";
-    $("err").scrollIntoView({block: "center"});
-    return;
-  }
-  if (id === "ig") {
-    $("m").select();
-    try { navigator.clipboard.writeText($("m").value).catch(() => {}); } catch (x) {}
-  }
-}));
-build();
+let n = 1;
+const box = document.getElementById('teachers');
+const first = box.firstElementChild.outerHTML;
+document.getElementById('add').addEventListener('click', () => {
+  n++;
+  box.insertAdjacentHTML('beforeend', first.replaceAll('Teacher 1', 'Teacher ' + n));
+});
+f.addEventListener('reset', () => { while (box.children.length > 1) box.lastElementChild.remove(); n = 1; });
 </script>
 </body>
 </html>
