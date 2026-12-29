@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Form fill — Coaching Registration Form</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/supabase-config.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#e9eef6;color:#14213d;font:16px/1.5 system-ui,sans-serif}
@@ -115,18 +117,42 @@ button:disabled{opacity:.7;cursor:wait}
 </main>
 <script>
 const f = document.getElementById('f'), b = document.getElementById('b'), msg = document.getElementById('msg');
+const sb = (window.supabase && window.SUPABASE_URL) ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY) : null;
+
+async function saveToSupabase(formEl, source) {
+  if (!sb) throw new Error('Supabase not loaded');
+  const fd = new FormData(formEl);
+  const details = {};
+  for (const [k, v] of fd.entries()) {
+    if (k === 'access_key' || k === 'subject') continue;
+    const val = String(v).trim();
+    if (val) details[k] = val;
+  }
+  const { error } = await sb.from('coaching_registrations').insert({
+    source,
+    coaching_name: String(fd.get('Coaching name') || '').trim(),
+    director_name: String(fd.get('Director') || '').trim(),
+    contact: String(fd.get('Contact') || '').trim(),
+    whatsapp: String(fd.get('WhatsApp') || '').trim() || null,
+    email: String(fd.get('email') || '').trim(),
+    classes: String(fd.get('Classes') || '').trim(),
+    subjects: String(fd.get('Subjects') || '').trim(),
+    board: String(fd.get('Board') || '').trim() || null,
+    details
+  });
+  if (error) throw error;
+}
+
 f.addEventListener('submit', async e => {
   e.preventDefault();
   b.disabled = true;
-  msg.textContent = 'Bhej rahe hain...';
+  msg.textContent = 'Save kar rahe hain...';
   try {
-    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(f) });
-    const data = await res.json();
-    if (!data.success) throw new Error();
-    msg.textContent = 'Aapki details bhej di gayi hain.';
+    await saveToSupabase(f, 'Formlink');
+    msg.textContent = 'Aapki details safely save ho gayi hain! ✓';
     f.reset();
-  } catch {
-    msg.textContent = 'Details nahi gayi. Internet aur access key check karke dobara bhejein.';
+  } catch (err) {
+    msg.textContent = 'Details save nahi hui. Internet check karke dobara try karein.';
   }
   b.disabled = false;
 });
@@ -146,6 +172,7 @@ rows('fees', 'addfee', n => `<p><b>Fee ${n}</b></p><label>Class<select name="Fee
 document.getElementById('addfee').click();
 document.getElementById('wa').addEventListener('click', () => {
   if (!f.reportValidity()) return;
+  saveToSupabase(f, 'Formlink').catch(() => {});
   const lines = [...new FormData(f)]
     .filter(([k, v]) => v.trim() && k !== 'access_key' && k !== 'subject')
     .map(([k, v]) => k + ': ' + v.trim());

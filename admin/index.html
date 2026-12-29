@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Luckye</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/supabase-config.js"></script>
+<style>
+  :root {
+    --bg: #05070c;
+    --card: #0c101a;
+    --card-2: #121826;
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --red: #ff253a;
+    --blue: #2f7bff;
+    --green: #22c55e;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    line-height: 1.45;
+  }
+
+  /* Login screen */
+  .login-wrap {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: radial-gradient(circle at 20% 20%, rgba(255, 37, 58, 0.12), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(47, 123, 255, 0.12), transparent 45%), var(--bg);
+  }
+  .login-card {
+    width: min(400px, 100%);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .login-brand {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+  }
+  .login-brand img {
+    width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border);
+  }
+  .login-brand h1 { font-size: 1.25rem; font-weight: 800; }
+  .login-brand h1 span { color: var(--red); }
+  .login-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+  label { display: block; font-size: 0.8rem; color: var(--muted); margin: 12px 0 5px; font-weight: 600; }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: var(--blue);
+    color: #fff;
+    font: 700 0.88rem system-ui, sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity .15s, transform .15s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .btn-full { width: 100%; margin-top: 18px; padding: 12px; }
+  .btn-ghost { background: transparent; border-color: var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.3); }
+  .btn-green { background: #16a34a; }
+  .btn-red { background: #dc2626; }
+  .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
+  .err { color: #fca5a5; font-size: 0.82rem; margin-top: 10px; min-height: 1.2em; }
+  .ok { color: #86efac; font-size: 0.82rem; margin-top: 10px; }
+
+  /* App shell */
+  #appView { display: none; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(5, 7, 12, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .topbar img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
+  .topbar-title { font-size: 1rem; font-weight: 800; margin-right: auto; }
+  .topbar-title span { color: var(--red); }
+  .user-pill {
+    font-size: 0.76rem; color: var(--muted);
+    background: var(--card-2); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px;
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 20px 18px 60px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab {
+    padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card); color: var(--muted); font: 700 0.85rem system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; margin-bottom: 18px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .stat-val { font-size: 1.5rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .toolbar input { flex: 1; min-width: 190px; }
+  .toolbar select { width: auto; min-width: 140px; }
+
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .item-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px;
+  }
+  .item-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  }
+  .item-title { font-size: 1.02rem; font-weight: 800; }
+  .item-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    background: rgba(255, 255, 255, 0.08); color: var(--text);
+  }
+  .badge.new { background: rgba(47, 123, 255, 0.22); color: #93c5fd; }
+  .badge.contacted { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+  .badge.in_progress { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
+  .badge.completed { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+  .badge.cancelled { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+  .badge.src { background: rgba(255, 255, 255, 0.1); color: #cbd5e1; margin-left: 6px; }
+
+  .item-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+  .item-actions select { width: auto; padding: 6px 10px; font-size: 0.78rem; }
+  .details-box {
+    margin-top: 12px; padding: 12px; border-radius: 10px;
+    background: var(--card-2); border: 1px solid var(--border);
+    font-size: 0.82rem; display: none;
+  }
+  .details-box.open { display: block; }
+  .details-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 14px;
+  }
+  .details-grid div b { color: var(--muted); font-weight: 600; display: block; font-size: 0.72rem; }
+
+  .form-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px; margin-bottom: 16px;
+  }
+  .form-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
+  }
+  .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 0.9rem; }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #16a34a; color: #fff; font-weight: 700; font-size: 0.85rem;
+    padding: 10px 18px; border-radius: 999px; display: none; z-index: 90;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+  .toast.show { display: block; }
+  @media (max-width: 560px) {
+    .user-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN VIEW -->
+<div class="login-wrap" id="loginView">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="../assets/logo.jpg" alt="Luckye">
+      <h1><span>L</span>uckye Admin</h1>
+    </div>
+    <p class="login-sub">Sign in with your Supabase Admin account to manage Coaching Registrations, Buy catalog &amp; Drive links.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+      <label for="loginPass">Password</label>
+      <input id="loginPass" type="password" required placeholder="••••••••" autocomplete="current-password">
+      <button class="btn btn-full" id="loginBtn" type="submit">Sign In</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+    <div style="margin-top:16px;text-align:center;">
+      <a class="btn btn-ghost btn-sm" href="../">&larr; Back to Portfolio</a>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN APP VIEW -->
+<div id="appView">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <img src="../assets/logo.jpg" alt="Luckye">
+      <div class="topbar-title"><span>L</span>uckye Admin Panel</div>
+      <span class="user-pill" id="userEmail"></span>
+      <a class="btn btn-ghost btn-sm" href="../">Portfolio</a>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl">Total Forms</div></div>
+      <div class="stat"><div class="stat-val" id="statNew" style="color:#60a5fa;">0</div><div class="stat-lbl">New Leads</div></div>
+      <div class="stat"><div class="stat-val" id="statBuy" style="color:#fbbf24;">0</div><div class="stat-lbl">Buy Products</div></div>
+      <div class="stat"><div class="stat-val" id="statDrive" style="color:#4ade80;">0</div><div class="stat-lbl">Drive Links</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="forms">📋 Coaching Forms</button>
+      <button class="tab" data-tab="buy">🛒 Buy Catalog</button>
+      <button class="tab" data-tab="drive">🔐 Drive Links</button>
+    </div>
+
+    <!-- TAB 1: COACHING REGISTRATIONS -->
+    <div id="tab-forms">
+      <div class="toolbar">
+        <input id="formSearch" placeholder="Search coaching, director, phone, city...">
+        <select id="statusFilter">
+          <option value="all">All Status</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">↻ Refresh</button>
+      </div>
+      <div class="list" id="formsList"></div>
+    </div>
+
+    <!-- TAB 2: BUY PRODUCTS -->
+    <div id="tab-buy" style="display:none;">
+      <form class="form-card" id="buyForm">
+        <h3 style="margin-bottom:10px;font-size:0.95rem;">Add / Update Buy Product</h3>
+        <div class="form-grid">
+          <div><label>Board</label><select name="board"><option value="BSEB">BSEB</option><option value="UPMSP">UPMSP</option><option value="JAC">JAC</option></select></div>
+          <div><label>Class</label><input name="class_name" required placeholder="Class 10"></div>
+          <div><label>Section</label><select name="section"><option>Theory</option><option>Objective (MCQ)</option><option>Combo</option></select></div>
+          <div><label>Title</label><input name="title" required placeholder="All Subjects Combo"></div>
+          <div><label>Price (₹)</label><input name="price_inr" type="number" required placeholder="999"></div>
+          <div><label>Original Price (₹)</label><input name="original_price_inr" type="number" placeholder="1794"></div>
+          <div><label>Discount Label</label><input name="discount_label" placeholder="44.31% OFF"></div>
+          <div><label>Superprofile URL</label><input name="buy_url" type="url" required placeholder="https://superprofile.bio/vp/..."></div>
+        </div>
+        <button class="btn btn-sm" style="margin-top:12px;" type="submit">+ Save Product</button>
+      </form>
+      <div class="list" id="buyList"></div>
+    </div>
+
+    <!-- TAB 3: PRIVATE DRIVE LINKS -->
+    <div id="tab-drive" style="display:none;">
+      <form class="form-card" id="driveForm">
+        <h3 style="margin-bottom:10px;font-size:0.95rem;">Add / Update Private Drive Link</h3>
+        <div class="form-grid">
+          <div><label>Board</label><select name="board"><option value="BSEB">BSEB</option><option value="UPMSP">UPMSP</option><option value="JAC">JAC</option></select></div>
+          <div><label>Class</label><input name="class_name" required placeholder="Class 10"></div>
+          <div><label>Section</label><select name="section"><option>Theory</option><option>Objective (MCQ)</option><option>Update</option><option>Videos</option></select></div>
+          <div><label>Subject</label><input name="subject" required placeholder="Science"></div>
+          <div><label>Copy Label</label><input name="label" required placeholder="Class 10th Science Theory BSEB"></div>
+          <div><label>Google Drive URL</label><input name="drive_url" type="url" required placeholder="https://drive.google.com/..."></div>
+        </div>
+        <button class="btn btn-sm" style="margin-top:12px;" type="submit">+ Save Drive Link</button>
+      </form>
+      <div class="list" id="driveList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+
+let allForms = [];
+
+function toast(msg, isErr = false) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.style.background = isErr ? '#dc2626' : '#16a34a';
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+async function checkSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) {
+    $('loginView').style.display = 'grid';
+    $('appView').style.display = 'none';
+    return;
+  }
+  const { data: adminRow, error } = await sb.from('admin_users').select('user_id,email').eq('user_id', session.user.id).maybeSingle();
+  if (error || !adminRow) {
+    await sb.auth.signOut();
+    $('loginView').style.display = 'grid';
+    $('appView').style.display = 'none';
+    $('loginErr').textContent = 'Ye account admin list mein nahi hai. Supabase admin_users table mein apna user_id add karein.';
+    return;
+  }
+  $('userEmail').textContent = session.user.email;
+  $('loginView').style.display = 'none';
+  $('appView').style.display = 'block';
+  loadAll();
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginBtn').disabled = true;
+  $('loginErr').textContent = '';
+  const { error } = await sb.auth.signInWithPassword({
+    email: $('loginEmail').value.trim(),
+    password: $('loginPass').value
+  });
+  $('loginBtn').disabled = false;
+  if (error) {
+    $('loginErr').textContent = error.message;
+    return;
+  }
+  checkSession();
+});
+
+$('logoutBtn').addEventListener('click', async () => {
+  await sb.auth.signOut();
+  checkSession();
+});
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    ['forms', 'buy', 'drive'].forEach(name => {
+      $('tab-' + name).style.display = btn.dataset.tab === name ? 'block' : 'none';
+    });
+  });
+});
+
+async function loadAll() {
+  await Promise.all([loadForms(), loadBuy(), loadDrive()]);
+}
+
+async function loadForms() {
+  const { data, error } = await sb.from('coaching_registrations').select('*').order('created_at', { ascending: false });
+  if (error) { toast('Error loading forms', true); return; }
+  allForms = data || [];
+  $('statTotal').textContent = allForms.length;
+  $('statNew').textContent = allForms.filter(r => r.status === 'new').length;
+  renderForms();
+}
+
+function renderForms() {
+  const q = $('formSearch').value.trim().toLowerCase();
+  const st = $('statusFilter').value;
+  const rows = allForms.filter(r => {
+    if (st !== 'all' && r.status !== st) return false;
+    if (!q) return true;
+    return JSON.stringify(r).toLowerCase().includes(q);
+  });
+  const list = $('formsList');
+  if (!rows.length) {
+    list.innerHTML = '<div class="empty">Abhi koi coaching registration nahi aaya hai.</div>';
+    return;
+  }
+  list.innerHTML = rows.map(r => {
+    const dt = new Date(r.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+    const waNum = (r.whatsapp || r.contact || '').replace(/\D/g, '');
+    const waHref = waNum ? `https://wa.me/91${waNum.slice(-10)}` : '#';
+    const d = r.details || {};
+    const detailItems = Object.entries(d)
+      .filter(([k, v]) => v && String(v).trim() && k !== 'access_key' && k !== 'subject')
+      .map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`)
+      .join('');
+    return `
+      <div class="item-card">
+        <div class="item-head">
+          <div>
+            <div class="item-title">${esc(r.coaching_name)} <span class="badge ${esc(r.status)}">${esc(r.status.replace('_',' '))}</span><span class="badge src">${esc(r.source)}</span></div>
+            <div class="item-meta">Director: <b>${esc(r.director_name)}</b> &middot; ${esc(r.contact)} &middot; ${esc(r.email)} &middot; ${esc(dt)}</div>
+            <div class="item-meta">Classes: ${esc(r.classes)} &middot; Subjects: ${esc(r.subjects)} ${r.board ? '· ' + esc(r.board) : ''}</div>
+          </div>
+        </div>
+        <div class="item-actions">
+          <select onchange="updateFormStatus('${r.id}', this.value)">
+            ${['new','contacted','in_progress','completed','cancelled'].map(s => `<option value="${s}" ${r.status===s?'selected':''}>${s.replace('_',' ')}</option>`).join('')}
+          </select>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="this.closest('.item-card').querySelector('.details-box').classList.toggle('open')">View Details</button>
+          <a class="btn btn-green btn-sm" href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="btn btn-red btn-sm" type="button" onclick="deleteForm('${r.id}')">Delete</button>
+        </div>
+        <div class="details-box"><div class="details-grid">${detailItems || '<div>No extra details</div>'}</div></div>
+      </div>`;
+  }).join('');
+}
+
+window.updateFormStatus = async (id, status) => {
+  const { error } = await sb.from('coaching_registrations').update({ status }).eq('id', id);
+  if (error) return toast('Status update failed', true);
+  toast('Status updated');
+  loadForms();
+};
+
+window.deleteForm = async (id) => {
+  if (!confirm('Delete this registration permanently?')) return;
+  const { error } = await sb.from('coaching_registrations').delete().eq('id', id);
+  if (error) return toast('Delete failed', true);
+  toast('Deleted');
+  loadForms();
+};
+
+$('formSearch').addEventListener('input', renderForms);
+$('statusFilter').addEventListener('change', renderForms);
+$('refreshBtn').addEventListener('click', loadAll);
+
+async function loadBuy() {
+  const { data } = await sb.from('buy_products').select('*').order('board').order('class_name').order('sort_order');
+  const rows = data || [];
+  $('statBuy').textContent = rows.length;
+  $('buyList').innerHTML = rows.length ? rows.map(p => `
+    <div class="item-card">
+      <div class="item-head">
+        <div>
+          <div class="item-title">${esc(p.title)} <span class="badge">${esc(p.board)} · ${esc(p.class_name)} · ${esc(p.section)}</span></div>
+          <div class="item-meta">₹${esc(p.price_inr)} ${p.original_price_inr ? `(was ₹${esc(p.original_price_inr)})` : ''} ${p.discount_label ? '· ' + esc(p.discount_label) : ''}</div>
+          <div class="item-meta"><a href="${esc(p.buy_url)}" target="_blank" rel="noopener" style="color:#60a5fa;">${esc(p.buy_url)}</a></div>
+        </div>
+        <button class="btn btn-red btn-sm" onclick="deleteBuy('${p.id}')">Delete</button>
+      </div>
+    </div>`).join('') : '<div class="empty">Abhi Buy Catalog table khali hai. Upar form se add kar sakte ho.</div>';
+}
+
+$('buyForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const payload = {
+    board: fd.get('board'),
+    class_name: fd.get('class_name').trim(),
+    section: fd.get('section'),
+    title: fd.get('title').trim(),
+    price_inr: Number(fd.get('price_inr')),
+    original_price_inr: fd.get('original_price_inr') ? Number(fd.get('original_price_inr')) : null,
+    discount_label: fd.get('discount_label').trim() || null,
+    buy_url: fd.get('buy_url').trim()
+  };
+  const { error } = await sb.from('buy_products').upsert(payload, { onConflict: 'board,class_name,section,title' });
+  if (error) return toast('Save failed: ' + error.message, true);
+  e.target.reset();
+  toast('Product saved');
+  loadBuy();
+});
+
+window.deleteBuy = async id => {
+  if (!confirm('Delete this product?')) return;
+  await sb.from('buy_products').delete().eq('id', id);
+  toast('Product deleted');
+  loadBuy();
+};
+
+async function loadDrive() {
+  const { data } = await sb.from('private_drive_links').select('*').order('board').order('class_name').order('section');
+  const rows = data || [];
+  $('statDrive').textContent = rows.length;
+  $('driveList').innerHTML = rows.length ? rows.map(d => `
+    <div class="item-card">
+      <div class="item-head">
+        <div>
+          <div class="item-title">${esc(d.label)} <span class="badge">${esc(d.board)} · ${esc(d.class_name)} · ${esc(d.section)}</span></div>
+          <div class="item-meta" style="word-break:break-all;">${esc(d.drive_url)}</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-green btn-sm" onclick="navigator.clipboard.writeText(${JSON.stringify(d.label + '\n' + d.drive_url)});toast('Copied!')">Copy</button>
+          <button class="btn btn-red btn-sm" onclick="deleteDrive('${d.id}')">Delete</button>
+        </div>
+      </div>
+    </div>`).join('') : '<div class="empty">Abhi private Drive links table khali hai. Upar form se add kar sakte ho.</div>';
+}
+
+$('driveForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const payload = {
+    board: fd.get('board'),
+    class_name: fd.get('class_name').trim(),
+    section: fd.get('section'),
+    subject: fd.get('subject').trim(),
+    label: fd.get('label').trim(),
+    drive_url: fd.get('drive_url').trim()
+  };
+  const { error } = await sb.from('private_drive_links').upsert(payload, { onConflict: 'board,class_name,section,subject' });
+  if (error) return toast('Save failed: ' + error.message, true);
+  e.target.reset();
+  toast('Drive link saved');
+  loadDrive();
+});
+
+window.deleteDrive = async id => {
+  if (!confirm('Delete this Drive link?')) return;
+  await sb.from('private_drive_links').delete().eq('id', id);
+  toast('Drive link deleted');
+  loadDrive();
+};
+
+checkSession();
+</script>
+</body>
+</html>
